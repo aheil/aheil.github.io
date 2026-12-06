@@ -22,6 +22,8 @@ fam-board läuft auf einem Raspberry Pi mit Touch-Display und zeigt Familienkale
 
 ## Hardware-Liste bei Amazon (Affiliate-Links)
 
+Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Für dich ändert sich am Preis nichts. Mehr dazu in der [Datenschutzerklärung](/legal/#amazon-affiliate-links).
+
 Das System wurde mit den unten aufgelisteten Komponenten getestet. Getestet wurde ein Raspberry Pi 4 Model B mit 8 GB, die 4-GB-Variante könnte auch funktionieren. Eine High-Endurance- oder Max-Endurance-SD-Karte sollte verwendet werden, da die Karte regelmäßig beschrieben wird. Bei Verwendung des Noctua-Lüfters müssen die Anschlüsse verändert werden, da keiner der mitgelieferten Adapter in einem der Raspberry-Pi-Gehäuse Platz findet. Alternativ eignet sich das GeeekPi-Gehäuse, das bereits einen 40-mm-Lüfter enthält. Als Monitor wurde der CAPERAVE-Monitor verwendet und getestet. Erfahrungsberichte zu anderen Monitoren und Raspberry-Pi-Modellen gerne an [https://chaos.social/@aheil](https://chaos.social/@aheil) schicken.
 
 -  [CAPERAVE 15,6" Touch Screen Monitor](https://link.amazon/B087ligZL)

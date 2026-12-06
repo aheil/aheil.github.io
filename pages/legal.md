@@ -49,7 +49,7 @@ Ihrem Browser. So erkennt das Unternehmen, dass Sie über unsere Website eine Am
 Partnerlink angeklickt haben. Wenn Sie ein Amazon-Konto haben und angemeldet sind, während Sie auf dieser
 Webseite surfen, können die erhobenen Daten Ihrem Account zugewiesen werden. Das verhindern Sie, indem Sie sich
 bei Amazon abmelden, bevor Sie auf dieser Website surfen. Weitere Details zum Umgang mit persönlichen Daten
-durch Amazon sind der [Datenschutzerklärung von Amazon](https://www.amazon.de/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ) zu entnehmen.
+durch Amazon sind der [Datenschutzerklärung von Amazon](https://www.amazon.de/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ) zu entnehmen. Was das für die Affiliate-Links auf dieser Website konkret heißt, steht weiter unten unter [Amazon-Affiliate-Links](#amazon-affiliate-links).
       
       
 #### Wofür werden Ihre Daten genutzt?
@@ -97,7 +97,6 @@ Obere Bergstr. 23<br />
 Kraichtal<br />
 Telefon: +49 (0) 174 9045832<br />
 E-Mail: info@aheil.de<br />
-Ust-IdNr DE234137169
 
 ### Widerruf Ihrer Einwilligung zur Datenverarbeitung
 
@@ -201,4 +200,39 @@ Bearbeitung der an uns gerichteten Anfragen haben.
 Die von Ihnen an uns per Kontaktanfragen übersandten Daten verbleiben bei uns, bis Sie uns zur Löschung
 auffordern, Ihre Einwilligung zur Speicherung widerrufen oder der Zweck für die Datenspeicherung entfällt (z.B.
 nach abgeschlossener Bearbeitung Ihres Anliegens). Zwingende gesetzliche Bestimmungen – insbesondere gesetzliche
-– bleiben unberührt.
+Aufbewahrungsfristen – bleiben unberührt.
+
+### Amazon-Affiliate-Links {#amazon-affiliate-links}
+
+Auf manchen Seiten, z. B. bei der [Hardware-Liste für fam-board](/projects/fam-board/install/), stehen Links zu
+Amazon. Das sind sogenannte Affiliate-Links: Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Kaufen
+Sie über so einen Link etwas, bekomme ich eine kleine Provision. Für Sie ändert sich am Preis nichts, und das
+Geld wandert direkt in Kaffee, Kabel und noch mehr Raspberry Pis.
+
+**Was passiert, wenn Sie draufklicken?**
+Solange Sie nur hier lesen, passiert nichts: Diese Website setzt selbst keine Cookies, bindet keine Tracker von
+Amazon ein und lädt nichts von Amazon nach. Erst wenn Sie einen Affiliate-Link anklicken, landen Sie bei Amazon.
+Der Link enthält eine Partnerkennung, an der Amazon erkennt, dass Sie von dieser Website kommen. Damit ein
+späterer Kauf richtig zugeordnet wird, speichert Amazon dazu in der Regel ein Cookie in Ihrem Browser. Ab diesem
+Moment verarbeitet Amazon Ihre Daten (z. B. IP-Adresse, Browser, angeklickte Seiten und gegebenenfalls Ihre
+Bestellung) in eigener Verantwortung, so wie bei jedem anderen Besuch bei Amazon. Sind Sie bei Amazon
+angemeldet, kann Amazon den Klick Ihrem Konto zuordnen.
+
+**Was erfahre ich davon?**
+Erstaunlich wenig. Amazon zeigt mir nur zusammengefasste Zahlen, etwa wie oft Links angeklickt und welche
+Produkte bestellt wurden, und wie hoch die Provision ist. Wer da geklickt oder gekauft hat, sehe ich nicht. Ich
+bekomme keine Namen, keine Adressen und keine Einkaufswagen.
+
+**Rechtliches in kurz**
+Anbieter des Partnerprogramms ist die Amazon Europe Core S.à r.l., 38 avenue John F. Kennedy, L-1855 Luxemburg.
+Das Setzen der Links beruht auf meinem berechtigten Interesse, die Website über Provisionen ein wenig
+mitzufinanzieren (Art. 6 Abs. 1 lit. f DSGVO). Für alles, was nach dem Klick bei Amazon passiert, ist Amazon
+selbst verantwortlich. Cookies, die nicht unbedingt nötig sind, setzt Amazon nur mit Ihrer Einwilligung über das
+eigene Cookie-Banner (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Diese Einwilligung können Sie in den
+Cookie-Einstellungen von Amazon jederzeit widerrufen. Details stehen in der
+[Datenschutzerklärung von Amazon](https://www.amazon.de/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ) und
+den [Cookie-Hinweisen von Amazon](https://www.amazon.de/gp/help/customer/display.html?nodeId=201890250).
+
+**Und wenn Sie das alles nicht möchten?**
+Dann klicken Sie einfach nicht auf die Links. Suchen Sie das Produkt direkt bei Amazon oder bei einem anderen
+Händler Ihres Vertrauens. fam-board läuft mit Hardware von dort genauso gut.
