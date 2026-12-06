@@ -1,0 +1,23 @@
+---
+name:  fam-board
+title: fam-board
+tools: raspberry-pi
+image: /assets/img/famboard_dashboard.png
+description: Touch-Familien-Dashboard für den Raspberry Pi mit Familienkalender, Stundenplänen, Aufgabenlisten und Belohnungen.
+---
+
+# fam-board
+
+**fam-board** ist ein Touch-Familien-Dashboard für den Raspberry Pi. Es bündelt alles, was im Familienalltag wichtig ist, auf einem Display:
+
+- gemeinsamer iCloud-Familienkalender sowie abonnierte ICS-Kalender (z. B. Schultermine)
+- Stundenpläne der Kinder inkl. Erinnerung an das Schulessen
+- Status-Anzeige, was jedes Familienmitglied gerade macht
+- Aufgabenlisten mit Bildern, auch für Kinder, die noch nicht lesen können
+- Punkte sammeln und Belohnungen einlösen
+
+![fam-board Startseite](/assets/img/famboard_dashboard.png)
+
+## Dokumentation
+
+- [Benutzerhandbuch Version 1.0](/projects/fam-board/docs/1.0/) – Bedienung im Alltag und Einrichtung durch die Eltern, mit Screenshots
