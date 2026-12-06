@@ -177,7 +177,8 @@ fi
 
 say "Playbook läuft (beim ersten Mal einige Minuten)"
 extra=()
-[ -n "$KIOSK" ] && extra+=(-e "kiosk_enabled=$KIOSK")
+# JSON, so Ansible gets a boolean (key=value would be the string "true")
+[ -n "$KIOSK" ] && extra+=(-e "{\"kiosk_enabled\": $KIOSK}")
 $SUDO rm -f "$REBOOT_MARKER"
 $SUDO env ANSIBLE_CONFIG="$PKG/deploy/ansible/ansible.cfg" \
   ansible-playbook -i "$CONFIG_DIR/inventory.yml" "$PKG/deploy/ansible/site.yml" \
