@@ -26,7 +26,7 @@ Auf einem Raspberry Pi mit Raspberry Pi OS (64-bit, Trixie, mit Desktop):
 curl -fsSL https://aheil.de/famboard/install.sh | bash
 ```
 
-Anleitung (englisch): [fam-board installieren](/projects/fam-board/install/) – Hardware, SD-Karte, Installation, erste Schritte, Updates.
+Anleitung: [fam-board installieren](/projects/fam-board/install/) – Hardware, SD-Karte, Installation, erste Schritte, Updates.
 
 ## Dokumentation
 
