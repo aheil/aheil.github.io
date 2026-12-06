@@ -18,6 +18,16 @@ description: Touch-Familien-Dashboard für den Raspberry Pi mit Familienkalender
 
 ![fam-board Startseite](/assets/img/famboard_dashboard.png)
 
+## Installation
+
+Auf einem Raspberry Pi mit Raspberry Pi OS (64-bit, Trixie, mit Desktop):
+
+```sh
+curl -fsSL https://aheil.de/famboard/install.sh | bash
+```
+
+Anleitung (englisch): [fam-board installieren](/projects/fam-board/install/) – Hardware, SD-Karte, Installation, erste Schritte, Updates.
+
 ## Dokumentation
 
 - [Benutzerhandbuch Version 1.0](/projects/fam-board/docs/1.0/) – Bedienung im Alltag und Einrichtung durch die Eltern, mit Screenshots
