@@ -32,10 +32,10 @@ YES=0
 
 usage() {
   cat <<'USAGE'
-usage: install.sh [--version X.Y.Z] [--no-kiosk] [--yes]
-  --version   release to download (default: latest; ignored inside an extracted package)
-  --no-kiosk  no kiosk display on this Pi, board only reachable via browser
-  --yes       no questions: defaults or saved settings, reboot if needed
+Aufruf: install.sh [--version X.Y.Z] [--no-kiosk] [--yes]
+  --version   herunterzuladende Version (Standard: neueste; im entpackten Paket ohne Wirkung)
+  --no-kiosk  keine Anzeige am Pi, Board nur im Browser erreichbar
+  --yes       keine Fragen: Standardwerte bzw. gespeicherte Einstellungen, Neustart falls nötig
 USAGE
 }
 
@@ -50,7 +50,7 @@ while [ $# -gt 0 ]; do
 done
 
 say() { printf '\033[1m==> %s\033[0m\n' "$*"; }
-die() { printf 'error: %s\n' "$*" >&2; exit 1; }
+die() { printf 'Fehler: %s\n' "$*" >&2; exit 1; }
 
 # ask "question" default → answer (from the terminal, also when piped from curl)
 ask() {
@@ -69,45 +69,45 @@ else
   KIOSK_USER="${SUDO_USER:-}"
   # the desktop user is only needed for the first run; later runs use the saved settings
   [ -f "$CONFIG" ] || { [ -n "$KIOSK_USER" ] && [ "$KIOSK_USER" != root ]; } ||
-    die "run as the desktop user (e.g. pi), not as root – sudo is used where needed"
+    die "bitte als Desktop-Benutzer (z. B. pi) starten, nicht als root – sudo wird bei Bedarf verwendet"
 fi
 
 # ---------- checks (nothing is changed before these pass) ----------
 # shellcheck disable=SC1091
 . /etc/os-release
 [ "${VERSION_CODENAME:-}" = trixie ] ||
-  die "Raspberry Pi OS Trixie required (found: ${PRETTY_NAME:-unknown})"
+  die "Raspberry Pi OS Trixie erforderlich (gefunden: ${PRETTY_NAME:-unbekannt})"
 [ "$(dpkg --print-architecture)" = arm64 ] ||
-  die "64-bit Raspberry Pi OS required (found: $(dpkg --print-architecture))"
-[ -x /usr/bin/raspi-config ] || die "Raspberry Pi OS required (raspi-config not found)"
+  die "Raspberry Pi OS 64-bit erforderlich (gefunden: $(dpkg --print-architecture))"
+[ -x /usr/bin/raspi-config ] || die "Raspberry Pi OS erforderlich (raspi-config nicht gefunden)"
 
 # ---------- installer package: extracted next to this script, or download ----------
 if [ -n "$SELF_DIR" ] && [ -f "$SELF_DIR/deploy/ansible/site.yml" ]; then
   PKG="$SELF_DIR"
   VERSION="$(cat "$PKG/VERSION")"
-  say "fam-board $VERSION (from $PKG)"
+  say "fam-board $VERSION (aus $PKG)"
 else
   case "$BASE_URL" in
     http://*|https://*) BASE_URL="${BASE_URL%/}" ;;
-    *) die "no download address: run install.sh inside an extracted installer package, or set FAM_BASE_URL" ;;
+    *) die "keine Download-Adresse: install.sh im entpackten Installer-Paket starten oder FAM_BASE_URL setzen" ;;
   esac
-  command -v curl >/dev/null || die "curl not found"
+  command -v curl >/dev/null || die "curl nicht gefunden"
   if [ -z "$VERSION" ]; then
-    VERSION="$(curl -fsSL "$BASE_URL/latest" | tr -d '[:space:]')" || die "could not read $BASE_URL/latest"
-    [ -n "$VERSION" ] || die "$BASE_URL/latest is empty"
+    VERSION="$(curl -fsSL "$BASE_URL/latest" | tr -d '[:space:]')" || die "$BASE_URL/latest konnte nicht gelesen werden"
+    [ -n "$VERSION" ] || die "$BASE_URL/latest ist leer"
   fi
   NAME="fam-board-installer-$VERSION"
-  say "fam-board $VERSION (from $BASE_URL)"
+  say "fam-board $VERSION (von $BASE_URL)"
   TMP="$(mktemp -d)"
   trap 'rm -rf "$TMP"' EXIT
   curl -fsSL -o "$TMP/$NAME.tar.gz" "$BASE_URL/$NAME.tar.gz" ||
-    die "could not download $BASE_URL/$NAME.tar.gz"
+    die "Download fehlgeschlagen: $BASE_URL/$NAME.tar.gz"
   curl -fsSL -o "$TMP/$NAME.tar.gz.sha256" "$BASE_URL/$NAME.tar.gz.sha256" ||
-    die "could not download $BASE_URL/$NAME.tar.gz.sha256"
+    die "Download fehlgeschlagen: $BASE_URL/$NAME.tar.gz.sha256"
   (cd "$TMP" && sha256sum -c --quiet "$NAME.tar.gz.sha256") ||
-    die "checksum mismatch for $NAME.tar.gz – nothing was installed"
+    die "Prüfsumme von $NAME.tar.gz stimmt nicht – nichts wurde installiert"
   tar -xzf "$TMP/$NAME.tar.gz" -C "$TMP"
-  [ -f "$TMP/$NAME/deploy/ansible/site.yml" ] || die "$NAME.tar.gz is not a fam-board installer package"
+  [ -f "$TMP/$NAME/deploy/ansible/site.yml" ] || die "$NAME.tar.gz ist kein fam-board-Installer-Paket"
   PKG="$CACHE_DIR/$VERSION"
   $SUDO mkdir -p "$CACHE_DIR"
   $SUDO rm -rf "$PKG"
@@ -119,25 +119,25 @@ fi
 
 ARCHIVE="$PKG/fam-board-$VERSION-linux-arm64.tar.gz"
 (cd "$PKG" && sha256sum -c --quiet "$(basename "$ARCHIVE").sha256") ||
-  die "checksum mismatch for $(basename "$ARCHIVE") – nothing was installed"
+  die "Prüfsumme von $(basename "$ARCHIVE") stimmt nicht – nichts wurde installiert"
 
 # ---------- settings ----------
 $SUDO mkdir -p "$CONFIG_DIR"
 if [ ! -f "$CONFIG" ]; then
-  say "Settings (saved in $CONFIG, change there and re-run)"
-  tz="$(ask "Time zone" "$(timedatectl show -p Timezone --value 2>/dev/null || echo Europe/Berlin)")"
+  say "Einstellungen (gespeichert in $CONFIG, dort ändern und erneut ausführen)"
+  tz="$(ask "Zeitzone" "$(timedatectl show -p Timezone --value 2>/dev/null || echo Europe/Berlin)")"
   if [ -z "$KIOSK" ]; then
-    case "$(ask "Show the board on a display connected to this Pi? (y/n)" y)" in
+    case "$(ask "Board auf einem Display an diesem Pi anzeigen? (j/n)" j)" in
       n*|N*) KIOSK=false ;;
       *) KIOSK=true ;;
     esac
   fi
   schedule=false; off=22:00; on=06:00
   if [ "$KIOSK" = true ]; then
-    off="$(ask "Screen off at (HH:MM, 'none' = always on)" 22:00)"
-    if [ "$off" != none ]; then
+    off="$(ask "Bildschirm aus um (HH:MM, 'nie' = immer an)" 22:00)"
+    if [ "$off" != nie ] && [ "$off" != none ]; then
       schedule=true
-      on="$(ask "Screen on at (HH:MM)" 06:00)"
+      on="$(ask "Bildschirm an um (HH:MM)" 06:00)"
     else
       off=22:00
     fi
@@ -169,12 +169,12 @@ INVENTORY
 
 # ---------- install ----------
 if ! command -v ansible-playbook >/dev/null; then
-  say "Installing Ansible"
+  say "Ansible wird installiert"
   $SUDO apt-get update -q
   $SUDO apt-get install -y -q ansible
 fi
 
-say "Running playbook (takes a few minutes on the first run)"
+say "Playbook läuft (beim ersten Mal einige Minuten)"
 extra=()
 [ -n "$KIOSK" ] && extra+=(-e "kiosk_enabled=$KIOSK")
 $SUDO rm -f "$REBOOT_MARKER"
@@ -195,19 +195,19 @@ $SUDO tee /usr/local/bin/fam-board-update >/dev/null <<UPDATE
 # The data is backed up before switching; a release that fails its health check is rolled back.
 [ "\$(id -u)" -eq 0 ] || exec sudo "\$0" "\$@"
 if [ ! -s $CONFIG_DIR/base-url ]; then
-  echo "No download address saved: download the new installer package, extract it and run ./install.sh" >&2
+  echo "Keine Download-Adresse gespeichert: neues Installer-Paket herunterladen, entpacken und ./install.sh ausführen" >&2
   exit 1
 fi
 FAM_BASE_URL="\$(cat $CONFIG_DIR/base-url)" exec $LIB_DIR/install.sh --yes \${1:+--version "\$1"}
 UPDATE
 $SUDO chmod 0755 /usr/local/bin/fam-board-update
 
-say "fam-board $VERSION installed: http://$(hostname).local:8080"
-echo "Update later with: sudo fam-board-update"
+say "fam-board $VERSION installiert: http://$(hostname).local:8080"
+echo "Später aktualisieren mit: sudo fam-board-update"
 
 if [ -e "$REBOOT_MARKER" ]; then
-  case "$(ask "A reboot is needed to start the kiosk. Reboot now? (y/n)" y)" in
-    n*|N*) echo "Reboot later with: sudo reboot" ;;
+  case "$(ask "Für den Kiosk ist ein Neustart nötig. Jetzt neu starten? (j/n)" j)" in
+    n*|N*) echo "Später neu starten mit: sudo reboot" ;;
     *) $SUDO reboot ;;
   esac
 fi
