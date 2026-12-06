@@ -49,7 +49,7 @@ Voraussetzung: Docker Desktop läuft.
 Hinweise:
 
 - Dateiänderungen werden automatisch neu gebaut, nur `_config.yml`-Änderungen erfordern einen Neustart (`start.ps1`).
-- `dev-docker/jekyll.local.yml` ergänzt `_config.yml` nur lokal: Die Seiten `projects`, `lectures` und `hhn_links` sind ausgeblendet, da sie die GitHub-API nutzen und ohne Token ins Rate-Limit laufen. Außerdem wird die veraltete, ignorierte `aheil.css` ausgeschlossen, damit die frisch kompilierte CSS verwendet wird.
+- `dev-docker/jekyll.local.yml` ergänzt `_config.yml` nur lokal: Die Seiten `lectures` und `hhn_links` sind ausgeblendet, da sie die GitHub-API nutzen und ohne Token ins Rate-Limit laufen. Auf der Seite `projects` werden die GitHub-Projekte (`remote_projects`) über `local_preview: true` durch Platzhalter ersetzt, die lokalen Projekte aus `_projects` erscheinen normal. Außerdem wird die veraltete, ignorierte `aheil.css` ausgeschlossen, damit die frisch kompilierte CSS verwendet wird.
 - Logs: `docker logs aheil-jekyll`
 
 ## Testimonials-Komponente

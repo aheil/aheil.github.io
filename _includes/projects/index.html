@@ -4,6 +4,26 @@
   <!-- Remote Projects -->
   {% for remote_project in page.remote_projects %}
 
+    {%- if site.local_preview -%}
+      {%- comment -%} Local preview only (dev-docker/jekyll.local.yml): placeholder instead of a GitHub API call {%- endcomment -%}
+      {%- assign project_type  = "remote" -%}
+      {%- assign project_id    = remote_project | slugify -%}
+      {%- assign project_img   = false -%}
+      {%- assign project_name  = remote_project -%}
+      {%- assign project_desc  = "Platzhalter: GitHub-Projekte werden in der lokalen Vorschau nicht geladen." -%}
+      {%- if remote_project contains "/" -%}
+        {%- assign project_url = "https://github.com/" | append: remote_project -%}
+      {%- else -%}
+        {%- assign project_url = "https://github.com/aheil/" | append: remote_project -%}
+      {%- endif -%}
+      {%- assign project_tools = "placeholder" | split: "," -%}
+      {%- assign external      = true -%}
+
+      {% include projects/project-card.html %}
+
+      {%- continue -%}
+    {%- endif -%}
+
     {%- for repo in site.github.public_repositories -%}
 
       {%- if remote_project == repo.name -%}

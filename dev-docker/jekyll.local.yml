@@ -1,4 +1,9 @@
 # Local-only Jekyll overrides, used together with _config.yml (see README, section "Lokal testen mit Docker").
+
+# Local only: GitHub repositories on the projects page are rendered as placeholders
+# instead of being fetched from the GitHub API (see _includes/projects/index.html)
+local_preview: true
+
 # Jekyll replaces arrays instead of merging them, so the base exclude list is repeated here.
 exclude:
   - README.md
@@ -13,6 +18,5 @@ exclude:
   # Local only: these pages call the GitHub API and hit its rate limit without a token
   - pages/hhn_links.html
   - pages/lectures.html
-  - pages/projects.html
   # Local only: stale, gitignored build output that would shadow the freshly compiled CSS
   - aheil.css
