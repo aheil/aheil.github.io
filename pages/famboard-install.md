@@ -12,8 +12,6 @@ permalink: /projects/fam-board/install/
 
 fam-board läuft auf einem Raspberry Pi mit Touch-Display und zeigt Familienkalender, Stundenpläne, Aufgaben und mehr. Diese Anleitung richtet ein neues Board mit einem einzigen Befehl auf dem Pi ein. Die Bedienung im Alltag erklärt das Benutzerhandbuch.
 
-Download-Adresse in dieser Anleitung: `https://aheil.de/famboard`
-
 ## Was du brauchst
 
 - **Raspberry Pi 4 oder 5** (ab 2 GB RAM) mit Netzteil
@@ -21,6 +19,20 @@ Download-Adresse in dieser Anleitung: `https://aheil.de/famboard`
 - **Touch-Display**, angeschlossen über HDMI und USB (Touch). Ein Display ohne Touch geht auch; das Board wird dann am Handy oder Laptop bedient.
 - Netzwerk (WLAN oder LAN-Kabel)
 - Einen Computer mit dem [Raspberry Pi Imager](https://www.raspberrypi.com/software/)
+
+## Hardware-Liste bei Amazon (Affiliate-Links)
+
+Das System wurde mit den unten aufgelisteten Komponenten getestet. Getestet wurde ein Raspberry Pi 4 Model B mit 8 GB, die 4-GB-Variante könnte auch funktionieren. Eine High-Endurance- oder Max-Endurance-SD-Karte sollte verwendet werden, da die Karte regelmäßig beschrieben wird. Bei Verwendung des Noctua-Lüfters müssen die Anschlüsse verändert werden, da keiner der mitgelieferten Adapter in einem der Raspberry-Pi-Gehäuse Platz findet. Alternativ eignet sich das GeeekPi-Gehäuse, das bereits einen 40-mm-Lüfter enthält. Als Monitor wurde der CAPERAVE-Monitor verwendet und getestet. Erfahrungsberichte zu anderen Monitoren und Raspberry MOdellen gerne an [https://chaos.social/@aheil](https://chaos.social/@aheil).
+
+-  [CAPERAVE 15,6" Touch Screen Monitor](https://link.amazon/B087ligZL)
+-  [Raspberry Pi 4 Model B 8 GB RAM](https://link.amazon/B0hyhyuQx)
+-  [GeeekPi Gehäuse](https://link.amazon/B09GQeuS7)
+-  [Noctua 40mm Lüfter](https://link.amazon/B06pmgr7N)
+-  [SanDisk Max Endurance 64GB Speicherkarte](https://link.amazon/B00HzWI7t)
+-  [SanDisk High Endurance 64GB Speicherkarte](https://link.amazon/B0a3ta7iv)
+-  [Micro-HDMI-auf-HDMI-Kabel](https://link.amazon/B0gJs5CMm)
+
+
 
 ## 1. SD-Karte vorbereiten
 
