@@ -73,10 +73,11 @@ else
 fi
 
 # ---------- checks (nothing is changed before these pass) ----------
+# read in a subshell: os-release defines VERSION, which would overwrite ours
 # shellcheck disable=SC1091
-. /etc/os-release
-[ "${VERSION_CODENAME:-}" = trixie ] ||
-  die "Raspberry Pi OS Trixie erforderlich (gefunden: ${PRETTY_NAME:-unbekannt})"
+os_codename="$(. /etc/os-release && echo "${VERSION_CODENAME:-}")"
+[ "$os_codename" = trixie ] ||
+  die "Raspberry Pi OS Trixie erforderlich (gefunden: $(. /etc/os-release && echo "${PRETTY_NAME:-unbekannt}"))"
 [ "$(dpkg --print-architecture)" = arm64 ] ||
   die "Raspberry Pi OS 64-bit erforderlich (gefunden: $(dpkg --print-architecture))"
 [ -x /usr/bin/raspi-config ] || die "Raspberry Pi OS erforderlich (raspi-config nicht gefunden)"
