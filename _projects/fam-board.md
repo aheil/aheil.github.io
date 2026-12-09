@@ -32,5 +32,6 @@ Anleitung: [fam-board installieren](/projects/fam-board/install/) – Hardware, 
 ## Dokumentation
 
 - [Installationsanleitung](/projects/fam-board/install/) – Hardware, SD-Karte, Installation, erste Schritte, Updates
-- [Benutzerhandbuch Version 1.3](/projects/fam-board/docs/1.3/) – Bedienung im Alltag und Einrichtung durch die Eltern, mit Screenshots
+- [Benutzerhandbuch Version 1.4](/projects/fam-board/docs/1.4/) – Bedienung im Alltag und Einrichtung durch die Eltern, mit Screenshots
+- [Benutzerhandbuch Version 1.3](/projects/fam-board/docs/1.3/) – für Version 1.3 (ohne Fehler melden aus dem Board)
 - [Benutzerhandbuch Version 1.0](/projects/fam-board/docs/1.0/) – für ältere Versionen (ohne Essensplan)
