@@ -236,3 +236,72 @@ den [Cookie-Hinweisen von Amazon](https://www.amazon.de/gp/help/customer/display
 **Und wenn Sie das alles nicht möchten?**
 Dann klicken Sie einfach nicht auf die Links. Suchen Sie das Produkt direkt bei Amazon oder bei einem anderen
 Händler Ihres Vertrauens. fam-board läuft mit Hardware von dort genauso gut.
+
+### Fehlermeldungen und Ideen aus fam-board {#famboard-feedback}
+
+In [fam-board](/projects/fam-board/) gibt es unter **Einstellungen → Fehler melden / Idee vorschlagen** ein
+Formular. Damit können Sie mir Fehler melden oder Wünsche schicken, ohne ein GitHub-Konto zu brauchen. Ich prüfe
+jede Meldung und veröffentliche sie dann im öffentlichen Projekt
+[famboard-feedback](https://github.com/aheil/famboard-feedback) auf GitHub.
+
+**Was wird übertragen?**
+Nur wenn Sie auf **Absenden** tippen, schickt Ihr fam-board die Meldung verschlüsselt (HTTPS) an meinen Server
+`feedback.aheil.de`. Übertragen werden:
+
+- die Art der Meldung (Fehler oder Idee) und der gewählte Bereich, z. B. „Essensplan“,
+- Ihr Text,
+- freiwillig Ihre E-Mail-Adresse für Rückfragen,
+- technische Angaben: fam-board-Version, Gerätetyp (z. B. „Kiosk (Pi)“ oder „Handy/Tablet“), Browser mit
+  Hauptversion und Bildschirmgröße.
+
+Daten aus Ihrem Board, also Termine, Kalender, Aufgaben, Familienmitglieder, Essenspläne oder Fotos, werden nicht
+übertragen. Ohne Absenden sendet fam-board nichts an diesen Server.
+
+Technisch bedingt sieht mein Server dabei die öffentliche IP-Adresse Ihres Internetanschlusses. Sie wird nur im
+Arbeitsspeicher genutzt, um Missbrauch zu begrenzen (höchstens 5 Meldungen pro Stunde und 20 pro Tag je
+Adresse), und weder mit der Meldung noch in Protokollen gespeichert. Auch der vorgeschaltete Webserver
+(Reverse-Proxy) führt für diese Adresse kein Zugriffsprotokoll.
+
+**Was passiert mit der Meldung?**
+
+- Sie wird zunächst nur auf meinem Server gespeichert und ist nicht öffentlich.
+- Ich lese sie und kann sie kürzen oder Angaben entfernen, die nicht öffentlich sein sollten, z. B. Namen.
+- Gebe ich sie frei, wird sie als öffentlicher Eintrag (Issue) auf GitHub angelegt: mit Titel, Text, Bereich,
+  Version und Geräteangaben, **ohne** Ihre E-Mail-Adresse. Ab dann kann sie jeder lesen.
+- Lehne ich sie ab, wird sie sofort gelöscht.
+- Bei einer neuen Meldung bekomme ich eine kurze Benachrichtigung mit der Nummer der Meldung, ohne Ihren Text
+  und ohne Ihre E-Mail-Adresse.
+
+**Was passiert mit Ihrer E-Mail-Adresse?**
+Sie wird nie veröffentlicht und nicht weitergegeben. Ich nutze sie nur, um bei Rückfragen zu Ihrer Meldung zu
+antworten. 90 Tage nach der Veröffentlichung wird sie automatisch gelöscht, bei abgelehnten Meldungen sofort.
+
+**Sicherungskopien**
+Der Server sichert die gespeicherten Meldungen einmal täglich. Die Sicherungen liegen auf demselben Server und
+werden nach 14 Tagen gelöscht. Gelöschte Meldungen und E-Mail-Adressen verschwinden deshalb spätestens 14 Tage
+nach dem Löschen auch aus den Sicherungen.
+
+**Wer ist beteiligt?**
+Den Server `feedback.aheil.de` betreibe ich selbst, auf einem virtuellen Server
+der netcup GmbH, Daimlerstraße 25, 76185 Karlsruhe, in deren Rechenzentrum in Karlsruhe. Mit netcup besteht ein
+Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. Freigegebene Meldungen werden bei GitHub, Inc., 88 Colin P. Kelly
+Jr. Street, San Francisco, CA 94107, USA, veröffentlicht. Dabei können Daten in die USA übermittelt werden. Für
+den Umgang von GitHub mit Daten gilt die
+[Datenschutzerklärung von GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). GitHub ist nach eigenen Angaben
+unter dem EU-US Data Privacy Framework zertifiziert; für Übermittlungen in die USA gilt damit der
+Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Ergänzend nutzt GitHub die
+Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO).
+
+**Direkt auf GitHub melden**
+Alternativ können Sie im Formular **Direkt auf GitHub melden** wählen. Dann schreiben Sie die Meldung selbst mit
+Ihrem eigenen GitHub-Konto. Mein Server ist daran nicht beteiligt; fam-board füllt nur Version und Gerät im Link
+vor. Die Meldung ist sofort öffentlich, und es gilt die Datenschutzerklärung von GitHub.
+
+**Rechtliches in kurz**
+Das Übertragen, Speichern und Veröffentlichen Ihrer Meldung beruht auf Ihrer Einwilligung, die Sie mit dem
+Absenden geben (Art. 6 Abs. 1 lit. a DSGVO). Das Formular weist vorher darauf hin, dass die Meldung nach Prüfung
+veröffentlicht wird. Die kurzzeitige Nutzung der IP-Adresse zur Missbrauchsbegrenzung beruht auf meinem
+berechtigten Interesse an einem funktionierenden, nicht zugemüllten Meldeweg (Art. 6 Abs. 1 lit. f DSGVO). Sie
+können Ihre Einwilligung jederzeit per E-Mail an info@aheil.de widerrufen. Nennen Sie dazu am besten die Nummer
+Ihrer Meldung (z. B. FB-12). Ich lösche dann die gespeicherte Meldung und Ihre E-Mail-Adresse und entferne einen
+bereits veröffentlichten Eintrag auf GitHub oder mache ihn unkenntlich.
