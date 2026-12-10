@@ -28,3 +28,4 @@ node_modules/
 
 # Project-specific local templates
 templates/*
+CLAUDE.md
