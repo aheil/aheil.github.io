@@ -7,7 +7,7 @@ weight: 1
 
 # Hochschule 
 
-2019 erhielt ich den Ruf für die Professur für Methoden des Software Engineering der Fakultät für Informatik an der Hochschule Heilbronn. 2021 wurde ich in das Amt des Prodekan und Studiengangleiter Medizinische Informatik Bachelor gewählt und bin seit 2018 Mitglied im Prüfungsausschuss der DHBW in Karlsruhe.  
+2019 erhielt ich den Ruf für die Professur für Methoden des Software Engineering der Fakultät für Informatik an der Hochschule Heilbronn. 2021 wurde ich in das Amt des Prodekan und Studiengangleiter Medizinische Informatik Bachelor gewählt. Seit Wintersemester 2026 habe ich die Studiengangsleitiung im Software Engineering Bachlor übernommen und bin seit 2018 Mitglied im Prüfungsausschuss der DHBW in Karlsruhe.  
 
 # Lehre
 
@@ -15,11 +15,12 @@ Sämtliche Informationen (Lernmaterial, Foliensätze, Skripte und Screencasts) e
 
 Als Professor für Software Engineering unterrichte ich an der Fakultät für Informatik im Studiengang Software Engineering Bachelor folgende Fächer: 
 
-- Interaktive Programme (SEB1)
-- [Betriebssysteme](https://prof.aheil.de/os) (SEB2/AIB2)
-- [Software Engineering komplexer Systeme](https://prof.aheil.de/seks) (SEB3)
+- Programmieren 1 (SEB1)
+- Programmieren 2 (SEB 2)
+- [Betriebssysteme](https://prof.aheil.de/os) (SEB1)
+- [Software Engineering komplexer Systeme](https://prof.aheil.de/seks) (SEB3) - ab Sommersemester 2027 abgegeben
 - [Projektmanagement & Tools](https://prof.aheil.de/pmt) (SEB3)
-- [DevOps](https://prof.aheil.de/devops) (SEB4)
+- [DevOps](https://prof.aheil.de/devops) (SEB3)
 
 Im Master-Studiengang Software Engineering (SEM) das Fach 
 
