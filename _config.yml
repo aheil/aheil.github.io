@@ -34,6 +34,8 @@ nav_exclude:                                            # The following paths ar
   - pages/edusec.md
   - pages/edufaq.md
   - pages/famboard-docs-1.0.md
+  - pages/famboard-docs-1.3.md
+  - pages/famboard-docs-1.4.md
   - pages/famboard-install.md
   - assets/eidesstatliche_erklaerung.md
   - assets/statutory_declaration.md
