@@ -22,7 +22,7 @@ Pin 1 ist der Pin mit dem weißen Rahmen in der Ecke der Leiste.
 |---|---|---|
 | Lüfter (3-polig) | 5 V (rot) | Pin 4 |
 | | GND (schwarz) | Pin 6 |
-| | Steuerleitung (blau) | Pin 8 · GPIO14 |
+| | Drehzahlsignal (blau) | Pin 8 · GPIO14 |
 | AM312-Bewegungssensor | 3,3 V (Vin) | Pin 17 |
 | | GND | Pin 9 |
 | | Signal | Pin 11 · GPIO17 |
@@ -39,4 +39,4 @@ Der Sensor bekommt seine 3,3 V hier von Pin 17 statt von Pin 1. Beide Pins liefe
 ## Lüfter
 
 - Der Lüfter läuft über 5 V an Pin 4 und GND an Pin 6.
-- Die Steuerleitung an Pin 8 nutzt fam-board noch nicht; eine temperaturgesteuerte Lüftersteuerung ist geplant.
+- Das dritte Kabel ist ein Drehzahlsignal: Der Lüfter meldet darüber seine Drehzahl, schalten lässt er sich darüber nicht. Ein Lüfter mit 3 Kabeln wie der Noctua NF-A4x10 5V läuft deshalb immer.
