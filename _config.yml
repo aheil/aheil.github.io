@@ -38,6 +38,7 @@ nav_exclude:                                            # The following paths ar
   - pages/famboard-docs-1.4.md
   - pages/famboard-docs-1.5.md
   - pages/famboard-install.md
+  - pages/famboard-hardware.md
   - assets/eidesstatliche_erklaerung.md
   - assets/statutory_declaration.md
 
