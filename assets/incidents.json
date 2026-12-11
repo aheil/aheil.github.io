@@ -33,6 +33,14 @@
       "year": "2019"
     },
     {
+      "name": "Universität Erlangen-Nürnberg",
+      "lat": "49.5978626",
+      "long": "11.0045331",
+      "link": "https://www.heise.de/news/Datenleck-an-der-Uni-Erlangen-Nuernberg-4651024.html",
+      "date": "01.02.2020",
+      "year": "2020"
+    },
+    {
       "name": "Ruhr-Universität Bochum",
       "lat": "51.44702001219412",
       "long": "7.261769271126235",
@@ -375,6 +383,14 @@
       "long": "9.057244682175366",
       "link": "https://uni-tuebingen.de/universitaet/aktuelles-und-publikationen/meldung/nutzersperrungen-nach-angriff-auf-webmail-1/",
       "date": "12.11.2026",
+      "year": "2026"
+    },
+    {
+      "name": "Hochschule für nachhaltige Entwicklung Eberswalde",
+      "lat": "52.8329709",
+      "long": "13.8182778",
+      "link": "https://www.hnee.de/news/2026/it-sicherheitsvorfall",
+      "date": "27.11.2026",
       "year": "2026"
     },
     {
