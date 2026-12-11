@@ -4,28 +4,9 @@ var incidents;
 function addIncident(incident, popup)
 {
 
-  var opacity;
-
-  switch (incident.year)
-  {
-    case "2025":
-      opacity = 1.0;
-      break;
-    case "2024":
-      opacity = 0.9;
-      break;
-    case "2023":
-      opacity = 0.8;
-      break;
-    case "2022":
-      opacity = 0.7;
-      break;
-    case "2021":
-      opacity = 0.6;
-      break;
-    default:
-      opacity = 0.5;
-  }
+  // current year 1.0, then 0.1 less per year, at least 0.5
+  var age = new Date().getFullYear() - parseInt(incident.year, 10);
+  var opacity = Math.max(0.5, 1.0 - 0.1 * Math.max(0, age));
 
   var marker = L.marker([incident.lat, incident.long]).addTo(map);
   marker.bindPopup("<b>" + incident.name + "</b><br>" + incident.date + "<br>" + "<a href=\"" + incident.link + "\">" + incident.link + "</a > ").setOpacity(opacity);
