@@ -384,6 +384,14 @@
       "link": "https://www.th-bingen.de/hochschule/aktuelles/aktuelle-information",
       "date": "01.12.2026",
       "year": "2026"
+    },
+    {
+      "name": "Technische Hochschule Georg Agricola Bochum",
+      "lat": "51.4880422",
+      "long": "7.2122953",
+      "link": "https://www.thga.de/",
+      "date": "09.12.2026",
+      "year": "2026"
     }
   ]
 }
