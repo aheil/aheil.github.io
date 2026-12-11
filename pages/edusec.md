@@ -1,5 +1,6 @@
 ---
-layout: leaflet
+layout: default
+map: true
 title: Sicherheitsvorfälle an Hochschulen
 permalink: /edusec/
 weight: 6
