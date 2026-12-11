@@ -2,6 +2,7 @@
 layout: page
 title: Über mich
 permalink: /about/
+nav: true
 weight: 5
 ---
 

@@ -10,13 +10,11 @@ exclude:
   - CONTRIBUTING.md
   - LICENSE
   - "*.log"
-  - .test
-  - .assets/raw
-  - node_modules
+  - assets/raw
+  - Gemfile
+  - Gemfile.lock
+  - CLAUDE.md
   - vendor
   - dev-docker
-  # Local only: these pages call the GitHub API and hit its rate limit without a token
-  - pages/hhn_links.html
-  - pages/lectures.html
   # Local only: stale, gitignored build output that would shadow the freshly compiled CSS
   - aheil.css

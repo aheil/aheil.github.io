@@ -20,30 +20,6 @@ plugins:
   - jemoji
 
 
-### Navbar Settings ###
-nav_exclude:                                            # The following paths are excluded from navbar
-  - pages/lectures.html
-  - pages/tags.html
-  - pages/404.html
-  - pages/index.md
-  - pages/cv.md
-  - pages/openthesis.md
-  - pages/finishedthesis.md
-  - pages/supervising.md
-  - pages/grading.md
-  - pages/edusec.md
-  - pages/edufaq.md
-  - pages/famboard-docs-1.0.md
-  - pages/famboard-docs-1.3.md
-  - pages/famboard-docs-1.4.md
-  - pages/famboard-docs-1.5.md
-  - pages/famboard-install.md
-  - pages/famboard-hardware.md
-  - assets/eidesstatliche_erklaerung.md
-  - assets/statutory_declaration.md
-
-
-
 ### Author Info ###
 author:
   name              : Andreas Heil
@@ -79,21 +55,6 @@ collections:
   projects:
     output: true
     permalink: /projects/:name
-  lectures:
-    output: true
-    permalink: /lectures/:name
-
-
-### Disqus ###
-disqus:
-  shortname: your-short-name-disqus                     # Your website Shortname on disqus
-
-
-### Analytics ###
-analytics:
-  enabled: false                                        # Set true to enable analytics
-  google:
-    tracking_id: your-google-tracking-id
 
 
 ### Defaults for collections ###
@@ -103,16 +64,6 @@ defaults:
       type: "projects"
     values:
       layout: "page"
-  - scope:
-      path: ""
-      type: "posts"
-    values:
-      comments: false                                   # Set to true to enable disqus comments
-  - scope:
-      path: ""
-      type: "lectures"
-    values:
-      layout: "page"
 
 ### Exclude from processing ###
 exclude:
@@ -120,10 +71,9 @@ exclude:
   - CONTRIBUTING.md
   - LICENSE
   - "*.log"
-  - .test
-  - .assets/raw
-  - pages/hhn_links.html
-  - pages/lectures.html
-  - node_modules
+  - assets/raw
+  - Gemfile
+  - Gemfile.lock
+  - CLAUDE.md
   - vendor
   - dev-docker

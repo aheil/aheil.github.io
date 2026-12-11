@@ -2,6 +2,7 @@
 layout: page
 title: Leistungen
 permalink: /leistungen/
+nav: true
 weight: 2
 ---
 

@@ -2,6 +2,7 @@
 layout: page
 title: Impressum
 permalink: /legal/
+nav: true
 weight: 6
 ---
 

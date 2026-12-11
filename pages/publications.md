@@ -2,6 +2,7 @@
 layout: page
 title: Publikationen
 permalink: /publikationen/
+nav: true
 weight: 3
 ---
 

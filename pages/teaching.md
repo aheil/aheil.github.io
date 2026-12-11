@@ -2,6 +2,7 @@
 layout: page
 title: Hochschule
 permalink: /hochschule/
+nav: true
 weight: 1
 ---
 
