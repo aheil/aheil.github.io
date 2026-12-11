@@ -1,7 +1,12 @@
 ---
 sitemap: false
 ---
-/* Root Sass entrypoint for Jekyll 3 compilation */
+@charset "utf-8";
+
+// Site stylesheet: compiled by Jekyll to /aheil.css, partials live in _sass/
+
+// Custom Fonts
+@import url('https://fonts.googleapis.com/css?family=Poppins');
 
 /* iframes zentrieren */
 iframe {
@@ -9,4 +14,18 @@ iframe {
   border-style: none;
 }
 
-@import "portfolYOU";
+@import "variables",
+        "404",
+        "base",
+        "blog",
+        "footer",
+        "landing",
+        "navbar",
+        "markdown",
+        "projects",
+        "timeline",
+        "autumn",
+        "theme",
+        "theme-dark",
+        "testimonials",
+        "affiliate";

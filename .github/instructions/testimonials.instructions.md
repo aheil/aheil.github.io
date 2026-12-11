@@ -13,7 +13,7 @@ Replaces the former newsletter block on the index page. Read this instead of re-
 | `assets/js/testimonials-data.js` | Data only: `window.TESTIMONIALS` array. Edit here to add/change testimonials. |
 | `assets/js/testimonials.js` | Custom element `<student-testimonials>` (Shadow DOM, no deps). |
 | `_includes/testimonials.html` | Loads data script, then component script, then the tag. Data must load first. |
-| `_sass/_testimonials.scss` | Defines `--st-*` CSS variables for light/dark. Imported in `_sass/portfolYOU.scss` after `theme-dark`. |
+| `_sass/_testimonials.scss` | Defines `--st-*` CSS variables for light/dark. Imported in `aheil.scss` after `theme-dark`. |
 | `pages/index.md` | Uses `{% include testimonials.html %}` after `landing.html`. |
 
 ## Data format
