@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1950 1170" width="1950" height="1170" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Verkabelung von AM312-Bewegungssensor und 3-poligem NF-A4x10 5V am Raspberry Pi 4">
+<rect width="1950" height="1170" fill="#fff"/>
+<text x="50" y="62" font-size="36" fill="#2c2c2a" text-anchor="start" font-weight="600">Bewegungssensor und Lüfter mit 3 Kabeln am Raspberry Pi</text>
+<text x="50" y="100" font-size="24" fill="#5f5e5a" text-anchor="start" font-weight="400">AM312 und Noctua NF-A4x10 5V ohne Regelung: läuft immer mit voller Drehzahl</text>
+<g transform="translate(450,0)">
+<text x="185" y="180" font-size="26" fill="#2c2c2a" text-anchor="middle" font-weight="600">Raspberry Pi 4</text>
+<rect x="125" y="215" width="120" height="630" rx="8" fill="#2c2c2a"/>
+<polyline points="215,320 1060,320 1060,530 1180,530" fill="none" stroke="#fff" stroke-width="15"/><polyline points="215,320 1060,320 1060,530 1180,530" fill="none" stroke="#d43c3c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="215,390 1110,390 1110,480 1180,480" fill="none" stroke="#fff" stroke-width="15"/><polyline points="215,390 1110,390 1110,480 1180,480" fill="none" stroke="#2c2c2a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="215,740 1060,740 1060,580 1180,580" fill="none" stroke="#fff" stroke-width="15"/><polyline points="215,740 1060,740 1060,580 1180,580" fill="none" stroke="#e0a800" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="155,530 20,530 20,610 -110,610" fill="none" stroke="#fff" stroke-width="15"/><polyline points="155,530 20,530 20,610 -110,610" fill="none" stroke="#888780" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="155,600 60,600 60,675 -110,675" fill="none" stroke="#fff" stroke-width="15"/><polyline points="155,600 60,600 60,675 -110,675" fill="none" stroke="#0f8f83" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="155,810 20,810 20,740 -110,740" fill="none" stroke="#fff" stroke-width="15"/><polyline points="155,810 20,810 20,740 -110,740" fill="none" stroke="#d9701a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="142" y="237" width="26" height="26" rx="3" fill="#ba7517"/>
+<rect x="136" y="231" width="38" height="38" fill="none" stroke="#fff" stroke-width="3"/>
+<text x="155" y="257" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">1</text>
+<rect x="202" y="237" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="215" y="257" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">2</text>
+<rect x="142" y="307" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="155" y="327" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">3</text>
+<rect x="202" y="307" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="215" y="327" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">4</text>
+<rect x="142" y="377" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="155" y="397" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">5</text>
+<rect x="202" y="377" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="215" y="397" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">6</text>
+<rect x="142" y="447" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="155" y="467" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">7</text>
+<rect x="202" y="447" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="215" y="467" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">8</text>
+<rect x="142" y="517" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="155" y="537" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">9</text>
+<rect x="202" y="517" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="215" y="537" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">10</text>
+<rect x="142" y="587" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="155" y="607" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">11</text>
+<rect x="202" y="587" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="215" y="607" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">12</text>
+<rect x="142" y="657" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="155" y="677" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">13</text>
+<rect x="202" y="657" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="215" y="677" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">14</text>
+<rect x="142" y="727" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="155" y="747" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">15</text>
+<rect x="202" y="727" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="215" y="747" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">16</text>
+<rect x="142" y="797" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="155" y="817" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">17</text>
+<rect x="202" y="797" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="215" y="817" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">18</text>
+<text x="350" y="310" font-size="20" fill="#5f5e5a" text-anchor="start" font-weight="400">+5 V, Pin 4</text>
+<text x="350" y="380" font-size="20" fill="#5f5e5a" text-anchor="start" font-weight="400">GND, Pin 6</text>
+<text x="262" y="467" font-size="17" fill="#73726c" text-anchor="start" font-weight="400">Pin 8 bleibt frei</text>
+<text x="350" y="722" font-size="20" fill="#8a6700" text-anchor="start" font-weight="600">Drehzahlsignal, Pin 16 (GPIO23)</text>
+<text x="350" y="775" font-size="20" fill="#5f5e5a" text-anchor="start" font-weight="400">optional, nur für die Anzeige der Drehzahl</text>
+<text x="1330" y="370" font-size="24" fill="#2c2c2a" text-anchor="middle" font-weight="600">NF-A4x10 5V</text>
+<rect x="1180" y="450" width="60" height="160" rx="8" fill="#2c2c2a"/>
+<circle cx="1210" cy="480" r="15" fill="#2c2c2a" stroke="#fff" stroke-width="2"/>
+<text x="1210" y="486" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">1</text>
+<text x="1248" y="487" font-size="19" fill="#2c2c2a" text-anchor="start" font-weight="400">Schwarz</text>
+<circle cx="1210" cy="530" r="15" fill="#d43c3c" stroke="#fff" stroke-width="2"/>
+<text x="1210" y="536" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">2</text>
+<text x="1248" y="537" font-size="19" fill="#2c2c2a" text-anchor="start" font-weight="400">Rot</text>
+<circle cx="1210" cy="580" r="15" fill="#e0a800" stroke="#fff" stroke-width="2"/>
+<text x="1210" y="586" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">3</text>
+<text x="1248" y="587" font-size="19" fill="#2c2c2a" text-anchor="start" font-weight="400">Gelb</text>
+<rect x="1335" y="440" width="140" height="180" rx="14" fill="#2c2c2a"/><circle cx="1405" cy="530" r="60" fill="#5f5e5a"/>
+<ellipse cx="1405" cy="500" rx="15" ry="28" fill="#a3a299" transform="rotate(25 1405 530)"/>
+<ellipse cx="1405" cy="500" rx="15" ry="28" fill="#a3a299" transform="rotate(115 1405 530)"/>
+<ellipse cx="1405" cy="500" rx="15" ry="28" fill="#a3a299" transform="rotate(205 1405 530)"/>
+<ellipse cx="1405" cy="500" rx="15" ry="28" fill="#a3a299" transform="rotate(295 1405 530)"/>
+<circle cx="1405" cy="530" r="15" fill="#2c2c2a"/>
+</g>
+<text x="235" y="500" font-size="24" fill="#2c2c2a" text-anchor="middle" font-weight="600">AM312</text>
+<path d="M190 575 A100 100 0 0 0 190 775 Z" fill="#f1efe8" stroke="#b4b2a9" stroke-width="3"/>
+<path d="M150 590 L190 640 M100 675 H190 M150 760 L190 710" stroke="#d3d1c7" stroke-width="3" fill="none"/>
+<rect x="190" y="565" width="170" height="220" rx="10" fill="#2d7d46"/>
+<circle cx="340" cy="610" r="12" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<text x="318" y="617" font-size="19" fill="#fff" text-anchor="end" font-weight="600">GND</text>
+<circle cx="340" cy="675" r="12" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<text x="318" y="682" font-size="19" fill="#fff" text-anchor="end" font-weight="600">Signal</text>
+<circle cx="340" cy="740" r="12" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<text x="318" y="747" font-size="19" fill="#fff" text-anchor="end" font-weight="600">Vin</text>
+<text x="462" y="515" font-size="20" fill="#5f5e5a" text-anchor="end" font-weight="400">GND, Pin 9</text>
+<text x="395" y="660" font-size="18" fill="#0b6f66" text-anchor="start" font-weight="400">Pin 11</text>
+<text x="395" y="703" font-size="18" fill="#0b6f66" text-anchor="start" font-weight="600">GPIO17</text>
+<text x="462" y="845" font-size="20" fill="#a8520c" text-anchor="end" font-weight="400">3,3 V, Pin 17</text>
+<line x1="50" y1="900" x2="1900" y2="900" stroke="#d3d1c7" stroke-width="2"/>
+<text x="50" y="945" font-size="24" fill="#2c2c2a" text-anchor="start" font-weight="600">Teile</text>
+<text x="50" y="985" font-size="21" fill="#2c2c2a" text-anchor="start" font-weight="400">•  AM312-Bewegungssensor</text>
+<text x="50" y="1021" font-size="21" fill="#2c2c2a" text-anchor="start" font-weight="400">•  Noctua NF-A4x10 5V</text>
+<text x="50" y="1057" font-size="21" fill="#2c2c2a" text-anchor="start" font-weight="400">•  Jumper-Kabel</text>
+<text x="50" y="1093" font-size="21" fill="#2c2c2a" text-anchor="start" font-weight="400">•  Kein Pegelwandler, kein Widerstand</text>
+<text x="1000" y="945" font-size="24" fill="#2c2c2a" text-anchor="start" font-weight="600">Hinweise</text>
+<text x="1000" y="985" font-size="21" fill="#2c2c2a" text-anchor="start" font-weight="400">•  Gelb ist hier das Drehzahlsignal, nie an 5 V anschließen</text>
+<text x="1000" y="1021" font-size="21" fill="#2c2c2a" text-anchor="start" font-weight="400">•  Beim PWM-Lüfter ist Gelb dagegen +5 V: nicht verwechseln</text>
+<text x="1000" y="1057" font-size="21" fill="#2c2c2a" text-anchor="start" font-weight="400">•  AM312: Die Belegung ist je nach Modul verschieden, vorher prüfen</text>
+<text x="1000" y="1093" font-size="21" fill="#2c2c2a" text-anchor="start" font-weight="400">•  Kreuzende Kabel sind nicht verbunden</text>
+<text x="1000" y="1129" font-size="21" fill="#2c2c2a" text-anchor="start" font-weight="400">•  Pi vorher vom Strom trennen</text>
+</svg>

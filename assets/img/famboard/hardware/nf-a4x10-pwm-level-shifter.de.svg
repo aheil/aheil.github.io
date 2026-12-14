@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1290" width="1500" height="1290" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Anschluss des NF-A4x10 5V PWM über einen BSS138-Pegelwandler am Raspberry Pi 4">
+<rect width="1500" height="1290" fill="#fff"/>
+<text x="50" y="62" font-size="36" fill="#2c2c2a" text-anchor="start" font-weight="600">Regelbarer Lüfter mit Pegelwandler am Raspberry Pi</text>
+<text x="50" y="100" font-size="24" fill="#5f5e5a" text-anchor="start" font-weight="400">Noctua NF-A4x10 5V PWM (4 Kabel): Das blaue Kabel führt mehr als 3,3 V</text>
+<text x="185" y="180" font-size="26" fill="#2c2c2a" text-anchor="middle" font-weight="600">Raspberry Pi 4</text>
+<rect x="125" y="215" width="120" height="630" rx="8" fill="#2c2c2a"/>
+<polyline points="215,320 1060,320 1060,650 1180,650" fill="none" stroke="#fff" stroke-width="15"/><polyline points="215,320 1060,320 1060,650 1180,650" fill="none" stroke="#e0a800" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="215,390 1110,390 1110,600 1180,600" fill="none" stroke="#fff" stroke-width="15"/><polyline points="215,390 1110,390 1110,600 1180,600" fill="none" stroke="#2c2c2a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="215,740 330,740 330,935 1060,935 1060,700 1180,700" fill="none" stroke="#fff" stroke-width="15"/><polyline points="215,740 330,740 330,935 1060,935 1060,700 1180,700" fill="none" stroke="#4f9a1f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="910,570 1010,570 1010,750 1180,750" fill="none" stroke="#fff" stroke-width="15"/><polyline points="910,570 1010,570 1010,750 1180,750" fill="none" stroke="#2f7fd6" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="215,600 330,600 330,570 650,570" fill="none" stroke="#fff" stroke-width="15"/><polyline points="215,600 330,600 330,570 650,570" fill="none" stroke="#7a4fc4" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="142" y="237" width="26" height="26" rx="3" fill="#ba7517"/>
+<rect x="136" y="231" width="38" height="38" fill="none" stroke="#fff" stroke-width="3"/>
+<text x="155" y="257" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">1</text>
+<rect x="202" y="237" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="215" y="257" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">2</text>
+<rect x="142" y="307" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="155" y="327" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">3</text>
+<rect x="202" y="307" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="215" y="327" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">4</text>
+<rect x="142" y="377" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="155" y="397" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">5</text>
+<rect x="202" y="377" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="215" y="397" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">6</text>
+<rect x="142" y="447" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="155" y="467" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">7</text>
+<rect x="202" y="447" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="215" y="467" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">8</text>
+<rect x="142" y="517" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="155" y="537" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">9</text>
+<rect x="202" y="517" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="215" y="537" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">10</text>
+<rect x="142" y="587" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="155" y="607" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">11</text>
+<rect x="202" y="587" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="215" y="607" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">12</text>
+<rect x="142" y="657" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="155" y="677" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">13</text>
+<rect x="202" y="657" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="215" y="677" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">14</text>
+<rect x="142" y="727" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="155" y="747" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">15</text>
+<rect x="202" y="727" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="215" y="747" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">16</text>
+<rect x="142" y="797" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="155" y="817" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">17</text>
+<rect x="202" y="797" width="26" height="26" rx="3" fill="#ba7517"/>
+<text x="215" y="817" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">18</text>
+<line x1="228" y1="250" x2="262" y2="250" stroke="#d43c3c" stroke-width="5"/>
+<rect x="264.0" y="233" width="72" height="34" rx="9" fill="#d43c3c"/>
+<text x="300" y="257" font-size="20" fill="#fff" text-anchor="middle" font-weight="600">5 V</text>
+<line x1="228" y1="670" x2="262" y2="670" stroke="#2c2c2a" stroke-width="5"/>
+<rect x="264.0" y="653" width="72" height="34" rx="9" fill="#2c2c2a"/>
+<text x="300" y="677" font-size="20" fill="#fff" text-anchor="middle" font-weight="600">GND</text>
+<line x1="142" y1="250" x2="108" y2="250" stroke="#d9701a" stroke-width="5"/>
+<rect x="34.0" y="233" width="72" height="34" rx="9" fill="#d9701a"/>
+<text x="70" y="257" font-size="20" fill="#fff" text-anchor="middle" font-weight="600">3,3 V</text>
+<text x="350" y="310" font-size="20" fill="#5f5e5a" text-anchor="start" font-weight="400">+5 V, Pin 4</text>
+<text x="350" y="380" font-size="20" fill="#5f5e5a" text-anchor="start" font-weight="400">GND, Pin 6</text>
+<text x="262" y="545" font-size="20" fill="#7a4fc4" text-anchor="start" font-weight="600">GPIO18</text>
+<text x="262" y="522" font-size="20" fill="#7a4fc4" text-anchor="start" font-weight="400">Pin 12</text>
+<text x="350" y="965" font-size="20" fill="#3f7d17" text-anchor="start" font-weight="400">Drehzahlsignal an Pin 16 (GPIO23)</text>
+<text x="925" y="555" font-size="20" fill="#2568b3" text-anchor="start" font-weight="400">PWM, 5 V</text>
+<rect x="650" y="525" width="260" height="340" rx="10" fill="#a32d2d"/>
+<text x="780" y="500" font-size="22" fill="#2c2c2a" text-anchor="middle" font-weight="600">BSS138-Pegelwandler, 4 Kanäle</text>
+<circle cx="672" cy="570" r="12" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<text x="694" y="577" font-size="19" fill="#fff" text-anchor="start" font-weight="600">LV1</text>
+<circle cx="672" cy="620" r="12" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<text x="694" y="627" font-size="19" fill="#fff" text-anchor="start" font-weight="600">LV2</text>
+<text x="636" y="627" font-size="17" fill="#73726c" text-anchor="end" font-weight="400">frei</text>
+<circle cx="672" cy="670" r="12" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<text x="694" y="677" font-size="19" fill="#fff" text-anchor="start" font-weight="600">LV</text>
+<line x1="650" y1="670" x2="630" y2="670" stroke="#d9701a" stroke-width="5"/>
+<rect x="558.0" y="653" width="72" height="34" rx="9" fill="#d9701a"/>
+<text x="594" y="677" font-size="20" fill="#fff" text-anchor="middle" font-weight="600">3,3 V</text>
+<circle cx="672" cy="720" r="12" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<text x="694" y="727" font-size="19" fill="#fff" text-anchor="start" font-weight="600">GND</text>
+<line x1="650" y1="720" x2="630" y2="720" stroke="#2c2c2a" stroke-width="5"/>
+<rect x="558.0" y="703" width="72" height="34" rx="9" fill="#2c2c2a"/>
+<text x="594" y="727" font-size="20" fill="#fff" text-anchor="middle" font-weight="600">GND</text>
+<circle cx="672" cy="770" r="12" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<text x="694" y="777" font-size="19" fill="#fff" text-anchor="start" font-weight="600">LV3</text>
+<text x="636" y="777" font-size="17" fill="#73726c" text-anchor="end" font-weight="400">frei</text>
+<circle cx="672" cy="820" r="12" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<text x="694" y="827" font-size="19" fill="#fff" text-anchor="start" font-weight="600">LV4</text>
+<text x="636" y="827" font-size="17" fill="#73726c" text-anchor="end" font-weight="400">frei</text>
+<circle cx="888" cy="570" r="12" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<text x="866" y="577" font-size="19" fill="#fff" text-anchor="end" font-weight="600">HV1</text>
+<circle cx="888" cy="620" r="12" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<text x="866" y="627" font-size="19" fill="#fff" text-anchor="end" font-weight="600">HV2</text>
+<text x="924" y="627" font-size="17" fill="#73726c" text-anchor="start" font-weight="400">frei</text>
+<circle cx="888" cy="670" r="12" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<text x="866" y="677" font-size="19" fill="#fff" text-anchor="end" font-weight="600">HV</text>
+<line x1="910" y1="670" x2="930" y2="670" stroke="#d43c3c" stroke-width="5"/>
+<rect x="930.0" y="653" width="72" height="34" rx="9" fill="#d43c3c"/>
+<text x="966" y="677" font-size="20" fill="#fff" text-anchor="middle" font-weight="600">5 V</text>
+<circle cx="888" cy="720" r="12" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<text x="866" y="727" font-size="19" fill="#fff" text-anchor="end" font-weight="600">GND</text>
+<text x="924" y="727" font-size="17" fill="#73726c" text-anchor="start" font-weight="400">frei</text>
+<circle cx="888" cy="770" r="12" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<text x="866" y="777" font-size="19" fill="#fff" text-anchor="end" font-weight="600">HV3</text>
+<text x="924" y="777" font-size="17" fill="#73726c" text-anchor="start" font-weight="400">frei</text>
+<circle cx="888" cy="820" r="12" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<text x="866" y="827" font-size="19" fill="#fff" text-anchor="end" font-weight="600">HV4</text>
+<text x="924" y="827" font-size="17" fill="#73726c" text-anchor="start" font-weight="400">frei</text>
+<text x="1330" y="470" font-size="24" fill="#2c2c2a" text-anchor="middle" font-weight="600">NF-A4x10 5V PWM</text>
+<rect x="1180" y="570" width="60" height="210" rx="8" fill="#2c2c2a"/>
+<circle cx="1210" cy="600" r="15" fill="#2c2c2a" stroke="#fff" stroke-width="2"/>
+<text x="1210" y="606" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">1</text>
+<text x="1248" y="607" font-size="19" fill="#2c2c2a" text-anchor="start" font-weight="400">Schwarz</text>
+<circle cx="1210" cy="650" r="15" fill="#e0a800" stroke="#fff" stroke-width="2"/>
+<text x="1210" y="656" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">2</text>
+<text x="1248" y="657" font-size="19" fill="#2c2c2a" text-anchor="start" font-weight="400">Gelb</text>
+<circle cx="1210" cy="700" r="15" fill="#4f9a1f" stroke="#fff" stroke-width="2"/>
+<text x="1210" y="706" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">3</text>
+<text x="1248" y="707" font-size="19" fill="#2c2c2a" text-anchor="start" font-weight="400">Grün</text>
+<circle cx="1210" cy="750" r="15" fill="#2f7fd6" stroke="#fff" stroke-width="2"/>
+<text x="1210" y="756" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">4</text>
+<text x="1248" y="757" font-size="19" fill="#2c2c2a" text-anchor="start" font-weight="400">Blau</text>
+<rect x="1335" y="585" width="140" height="180" rx="14" fill="#2c2c2a"/><circle cx="1405" cy="675" r="60" fill="#5f5e5a"/>
+<ellipse cx="1405" cy="645" rx="15" ry="28" fill="#a3a299" transform="rotate(25 1405 675)"/>
+<ellipse cx="1405" cy="645" rx="15" ry="28" fill="#a3a299" transform="rotate(115 1405 675)"/>
+<ellipse cx="1405" cy="645" rx="15" ry="28" fill="#a3a299" transform="rotate(205 1405 675)"/>
+<ellipse cx="1405" cy="645" rx="15" ry="28" fill="#a3a299" transform="rotate(295 1405 675)"/>
+<circle cx="1405" cy="675" r="15" fill="#2c2c2a"/>
+<line x1="50" y1="1010" x2="1450" y2="1010" stroke="#d3d1c7" stroke-width="2"/>
+<text x="50" y="1055" font-size="24" fill="#2c2c2a" text-anchor="start" font-weight="600">Teile</text>
+<text x="50" y="1095" font-size="21" fill="#2c2c2a" text-anchor="start" font-weight="400">•  Pegelwandler 3,3 V / 5 V mit BSS138, Stiftleisten verlötet</text>
+<text x="50" y="1131" font-size="21" fill="#2c2c2a" text-anchor="start" font-weight="400">•  Jumper-Kabel</text>
+<text x="50" y="1167" font-size="21" fill="#2c2c2a" text-anchor="start" font-weight="400">•  Kein Modul mit TXB0108 oder TXS0108</text>
+<text x="870" y="1055" font-size="24" fill="#2c2c2a" text-anchor="start" font-weight="600">Hinweise</text>
+<text x="870" y="1095" font-size="21" fill="#2c2c2a" text-anchor="start" font-weight="400">•  Schilder mit gleichem Text gehören zusammen:</text>
+<text x="870" y="1131" font-size="21" fill="#2c2c2a" text-anchor="start" font-weight="400">•  GND: Pin 14   ·   5 V: Pin 2   ·   3,3 V: Pin 1</text>
+<text x="870" y="1167" font-size="21" fill="#2c2c2a" text-anchor="start" font-weight="400">•  Nach der Beschriftung auf dem Modul anschließen</text>
+<text x="870" y="1203" font-size="21" fill="#2c2c2a" text-anchor="start" font-weight="400">•  Kreuzende Kabel sind nicht verbunden</text>
+<text x="870" y="1239" font-size="21" fill="#2c2c2a" text-anchor="start" font-weight="400">•  Pi vorher vom Strom trennen</text>
+</svg>
