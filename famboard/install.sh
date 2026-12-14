@@ -208,7 +208,7 @@ say "fam-board $VERSION installiert: http://$(hostname).local:8080"
 echo "Später aktualisieren mit: sudo fam-board-update"
 
 if [ -e "$REBOOT_MARKER" ]; then
-  case "$(ask "Für den Kiosk ist ein Neustart nötig. Jetzt neu starten? (j/n)" j)" in
+  case "$(ask "Ein Neustart ist nötig. Jetzt neu starten? (j/n)" j)" in
     n*|N*) echo "Später neu starten mit: sudo reboot" ;;
     *) $SUDO reboot ;;
   esac
