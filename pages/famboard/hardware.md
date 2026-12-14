@@ -33,6 +33,7 @@ Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Für dich ändert 
 - [SanDisk High Endurance 64GB Speicherkarte](https://link.amazon/B0a3ta7iv)
 - [Micro-HDMI-auf-HDMI-Kabel](https://link.amazon/B0gJs5CMm)
 - [BSS138 Board](https://link.amazon/B005YCTTB)
+- [AM312 Bewegungssensor](https://link.amazon/B02IqRta2)
 
 ## Was möchtest du anschließen? {#was-möchtest-du-anschließen}
 
