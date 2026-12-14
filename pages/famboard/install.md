@@ -23,19 +23,19 @@ fam-board läuft auf einem Raspberry Pi mit Touch-Display und zeigt Familienkale
 
 ## Hardware-Liste bei Amazon (Affiliate-Links)
 
-Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Für dich ändert sich am Preis nichts. Mehr dazu in der [Datenschutzerklärung](/legal/#amazon-affiliate-links).
+Das System wurde mit den Komponenten aus der Shoppingliste getestet. Getestet wurde ein Raspberry Pi 4 Model B mit 8 GB, die 4-GB-Variante könnte auch funktionieren. Eine High-Endurance- oder Max-Endurance-SD-Karte sollte verwendet werden, da die Karte regelmäßig beschrieben wird. Bei Verwendung des Noctua-Lüfters müssen die Anschlüsse verändert werden, da keiner der mitgelieferten Adapter in einem der Raspberry-Pi-Gehäuse Platz findet. Wer den regelbaren Lüfter wählt, muss einen Pegelwandler einbauen (BSS138). Alternativ eignet sich das GeeekPi-Gehäuse, das bereits einen 40-mm-Lüfter enthält, dieser ist jedoch nicht regelbar. Als Monitor wurde der CAPERAVE-Monitor verwendet und getestet. Erfahrungsberichte zu anderen Monitoren und Raspberry-Pi-Modellen gerne an [https://chaos.social/@aheil](https://chaos.social/@aheil) schicken.
 
-Das System wurde mit den unten aufgelisteten Komponenten getestet. Getestet wurde ein Raspberry Pi 4 Model B mit 8 GB, die 4-GB-Variante könnte auch funktionieren. Eine High-Endurance- oder Max-Endurance-SD-Karte sollte verwendet werden, da die Karte regelmäßig beschrieben wird. Bei Verwendung des Noctua-Lüfters müssen die Anschlüsse verändert werden, da keiner der mitgelieferten Adapter in einem der Raspberry-Pi-Gehäuse Platz findet. Wer den regelbaren Lüfter wählt, muss einen Pegelwandler einbauen (BSS138). Alternativ eignet sich das GeeekPi-Gehäuse, das bereits einen 40-mm-Lüfter enthält, dieser ist jedoch nicht regelbar. Als Monitor wurde der CAPERAVE-Monitor verwendet und getestet. Erfahrungsberichte zu anderen Monitoren und Raspberry-Pi-Modellen gerne an [https://chaos.social/@aheil](https://chaos.social/@aheil) schicken.
+Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Für dich ändert sich am Preis nichts. Mehr dazu in der [Datenschutzerklärung](https://aheil.de/legal/#amazon-affiliate-links).
 
--  [CAPERAVE 15,6" Touch Screen Monitor](https://link.amazon/B087ligZL)
--  [Raspberry Pi 4 Model B 8 GB RAM](https://link.amazon/B0hyhyuQx)
--  [GeeekPi Gehäuse](https://link.amazon/B09GQeuS7)
--  [Noctua 40mm Lüfter](https://link.amazon/B06pmgr7N)
--  [Noctua 40mm Lüfter (PWM/regelbar)](https://link.amazon/B02ySoRaY)
--  [SanDisk Max Endurance 64GB Speicherkarte](https://link.amazon/B00HzWI7t)
--  [SanDisk High Endurance 64GB Speicherkarte](https://link.amazon/B0a3ta7iv)
--  [Micro-HDMI-auf-HDMI-Kabel](https://link.amazon/B0gJs5CMm)
--  [BSS138 Board](https://link.amazon/B005YCTTB)
+- [CAPERAVE 15,6" Touch Screen Monitor](https://link.amazon/B087ligZL)
+- [Raspberry Pi 4 Model B 8 GB RAM](https://link.amazon/B0hyhyuQx)
+- [GeeekPi Gehäuse](https://link.amazon/B09GQeuS7)
+- [Noctua 40mm Lüfter](https://link.amazon/B06pmgr7N)
+- [Noctua 40mm Lüfter (PWM/regelbar)](https://link.amazon/B02ySoRaY)
+- [SanDisk Max Endurance 64GB Speicherkarte](https://link.amazon/B00HzWI7t)
+- [SanDisk High Endurance 64GB Speicherkarte](https://link.amazon/B0a3ta7iv)
+- [Micro-HDMI-auf-HDMI-Kabel](https://link.amazon/B0gJs5CMm)
+- [BSS138 Board](https://link.amazon/B005YCTTB)
 
 ## 1. SD-Karte vorbereiten
 
