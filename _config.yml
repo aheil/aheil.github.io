@@ -2,10 +2,11 @@
 theme               : null
 title               : aheil.de 
 description         : >-
-                      Professor :man_teacher: by day, Nerd and Geek :nerd_face: by night
+                      Professor 👨‍🏫 by day, Nerd and Geek 🤓 by night
 baseurl             : ""                                # Change to empty quotes if you are hosting your site at <your-username>.github.io directly
 repository          : aheil/aheil.github.io             # Change to <your-username>/<your-username>.github.io (or remove it if you don't need remote projects)
 
+url                 : "https://aheil.de"                # Needed for absolute links in the feed
 og_url              : "https://aheil.de"
 og_image            : aheil_square.jpg
 og_description      : Professor by day, Nerd and Geek by night
@@ -18,6 +19,7 @@ fediverse_creator   : "@aheil@chaos.social"
 ### Plugins ###
 plugins:
   - jemoji
+  - jekyll-feed                                       # RSS/Atom feed at /feed.xml
 
 
 ### Author Info ###
