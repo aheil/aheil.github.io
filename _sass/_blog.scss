@@ -31,14 +31,47 @@
   border-top: 1px solid rgba($secondary, 0.3);
 }
 
+// Blog overview grouped by year (_includes/blog/index.html)
+// Bar across the content that stays at the top of the window, dark background in _theme-dark.scss
+.blog-years {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+  padding: 0.75rem 0;
+  background-color: white;
+  border-bottom: 1px solid rgba($secondary, 0.3);
 
-// Blog overview grouped by year
-.blog-years a {
-  display: inline-block;
-  margin-right: 0.75rem;
+  .btn {
+    border-radius: $rounded-borders - 5px;
+  }
 }
 
-.blog-year summary {
-  cursor: pointer;
-  padding: 0.5rem 0;
+.blog-years-window {
+  width: 7rem;
+  margin: 0 0.4rem;
+  overflow: hidden;
+  border-radius: $rounded-borders - 5px;
+}
+
+// Newest year first in the markup but on the right, so older years slide in from the left
+.blog-years-track {
+  display: flex;
+  flex-direction: row-reverse;
+  transition: transform 0.35s;
+
+  .btn {
+    flex: 0 0 100%;
+    font-weight: bold;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.blog-year {
+  scroll-margin-top: 5.5rem; // room for the sticky year bar
 }

@@ -77,6 +77,11 @@ $dark-900: #17191a;
     text-decoration: none;
   }
 
+  // Blog year bar
+  .blog-years {
+    background-color: $dark-900;
+  }
+
   // Timeline 
   .timeline-body .timeline-item:after{
     background-color: $dark-900;

@@ -1,37 +1,96 @@
 {%- comment -%}
-  Blog overview grouped by year. Only the newest year is open, the others open on click
-  or through the year links (/blog/#2019).
+  Blog overview: all posts on one continuous page, grouped by year.
+  The year picker at the top shows one year at a time. The arrows jump straight
+  to the next year, a click on the year returns to its start (/blog/#2019). The bar sticks to the top and follows while scrolling.
 {%- endcomment -%}
 {%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
 
-<nav class="blog-years px-3 mt-3" aria-label="Jahre">
-  {% for year in years %}
-  <a href="#{{ year.name }}">{{ year.name }}</a>
-  {% endfor %}
+<nav class="blog-years" aria-label="Jahre">
+  <button type="button" class="btn btn-outline-primary" data-step="1" title="Älteres Jahr" aria-label="Älteres Jahr">
+    <i class="fas fa-arrow-left"></i>
+  </button>
+  <div class="blog-years-window">
+    <div class="blog-years-track">
+      {% for year in years %}
+      <a class="btn btn-primary" href="#{{ year.name }}" title="Zu {{ year.name }} springen">{{ year.name }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  <button type="button" class="btn btn-outline-primary invisible" data-step="-1" title="Neueres Jahr" aria-label="Neueres Jahr">
+    <i class="fas fa-arrow-right"></i>
+  </button>
 </nav>
 
 {% for year in years %}
-<details class="blog-year px-3 mt-3" id="{{ year.name }}"{% if forloop.first %} open{% endif %}>
-  <summary><h2 class="h4 d-inline mb-0">{{ year.name }}</h2> <small class="text-muted">{{ year.size }} {% if year.size == 1 %}Beitrag{% else %}Beiträge{% endif %}</small></summary>
+<section class="blog-year px-3 mt-4" id="{{ year.name }}">
+  <h2 class="h4 mb-0">{{ year.name }}</h2>
   <div class="row">
     {% for post in year.items %}
       {% include blog/post-card.html %}
     {% endfor %}
   </div>
-</details>
+</section>
 {% endfor %}
 
 <script>
-  // Open the year that the URL points to
   (function () {
-    function openYear() {
-      var year = document.getElementById(location.hash.slice(1));
-      if (year && year.tagName === 'DETAILS') {
-        year.open = true;
-        year.scrollIntoView();
-      }
+    var nav = document.querySelector('.blog-years');
+    var track = nav.querySelector('.blog-years-track');
+    var links = Array.from(track.children); // newest year first
+    var arrows = Array.from(nav.querySelectorAll('button'));
+    var sections = Array.from(document.querySelectorAll('.blog-year'));
+    var shown = 0;   // year in the picker
+    var reading = 0; // year at the current scroll position
+
+    function show(index) {
+      shown = index;
+      track.style.transform = 'translateX(' + index * 100 + '%)';
+      links.forEach(function (link, i) {
+        link.tabIndex = i === index ? 0 : -1;
+        link.setAttribute('aria-hidden', i !== index);
+      });
+      arrows.forEach(function (arrow) {
+        arrow.classList.toggle('invisible', !links[index + Number(arrow.dataset.step)]);
+      });
     }
-    window.addEventListener('hashchange', openYear);
-    openYear();
+
+    function yearAtScrollPosition() {
+      // The oldest year can be too short to reach the top of the window
+      var root = document.documentElement;
+      if (window.scrollY + window.innerHeight >= root.scrollHeight - 2) return sections.length - 1;
+
+      var line = nav.getBoundingClientRect().bottom + 40;
+      var index = 0;
+      sections.forEach(function (section, i) {
+        if (section.getBoundingClientRect().top <= line) index = i;
+      });
+      return index;
+    }
+
+    function jumpTo(index) {
+      show(index);
+      history.replaceState(null, '', links[index].hash);
+      sections[index].scrollIntoView();
+      reading = yearAtScrollPosition(); // keeps the chosen year if it can't reach the top
+    }
+
+    arrows.forEach(function (arrow) {
+      arrow.addEventListener('click', function () {
+        jumpTo(shown + Number(arrow.dataset.step));
+        // Keep the keyboard focus when the arrow disappears at either end
+        if (arrow.classList.contains('invisible')) links[shown].focus({ preventScroll: true });
+      });
+    });
+
+    // Follow only when another year is reached, so that small scrolls don't undo a jump
+    window.addEventListener('scroll', function () {
+      var index = yearAtScrollPosition();
+      if (index !== reading) {
+        reading = index;
+        show(index);
+      }
+    }, { passive: true });
+
+    show(0);
   })();
 </script>
