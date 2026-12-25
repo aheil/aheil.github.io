@@ -9,7 +9,10 @@
 <section class="latest-posts col-lg-8 mx-auto mt-5">
   <div class="d-flex justify-content-between align-items-baseline">
     <h2 class="h4 mb-0">Aktuelle Blogeinträge</h2>
-    <a href="{{ '/blog/' | relative_url }}">Alle Einträge</a>
+    <span class="text-nowrap ml-3">
+      <a href="{{ '/blog/' | relative_url }}">Alle Einträge</a>
+      <a class="ml-2" href="{{ '/feed.xml' | relative_url }}" title="RSS-Feed" aria-label="RSS-Feed"><i class="fas fa-rss"></i></a>
+    </span>
   </div>
   <ul class="list-unstyled mt-3">
     {% for post in latest_posts limit: limit %}
