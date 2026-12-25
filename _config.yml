@@ -77,5 +77,6 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - CLAUDE.md
+  - TODO.md
   - vendor
   - dev-docker
