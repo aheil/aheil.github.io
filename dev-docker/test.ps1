@@ -28,6 +28,9 @@ $css = Get-Text "/aheil.css"
 Check "theme variables for light mode in aheil.css"  ($css -match "student-testimonials\s*\{[^}]*--st-bg")
 Check "theme variables for dark mode in aheil.css"   ($css -match 'data-theme="dark"\]\s*student-testimonials')
 
+Write-Host "Latest blog posts"
+Check "index shows the latest blog posts"           ($index -match 'class="latest-posts[\s\S]*?<li>[\s\S]*?href="/blog/')
+
 Write-Host "Site"
 Check "dev-docker folder is not published"           ($null -eq (Get-Text "/dev-docker/start.ps1"))
 Check "legal page has no newsletter text"            ((Get-Text "/legal/") -notmatch "Substack")

@@ -1,0 +1,44 @@
+{%- comment -%}
+  Newest blog posts for the landing page, rebuilt by Jekyll on every build.
+  Preview text: first paragraph below the tl;dr heading, otherwise the description, otherwise the excerpt.
+  kramdown gives all spellings in use (tl;dr, TLDR;, tldr;) the id "tldr".
+  Only .md files are listed, because Jekyll also publishes files such as _posts/*.draft.
+{%- endcomment -%}
+{%- assign limit = include.limit | default: 5 -%}
+{%- assign latest_posts = site.posts | where_exp: "item", "item.path contains '.md'" -%}
+<section class="latest-posts col-lg-8 mx-auto mt-5">
+  <div class="d-flex justify-content-between align-items-baseline">
+    <h2 class="h4 mb-0">Aktuelle Blogeinträge</h2>
+    <a href="{{ '/blog/' | relative_url }}">Alle Einträge</a>
+  </div>
+  <ul class="list-unstyled mt-3">
+    {% for post in latest_posts limit: limit %}
+      {%- assign preview = '' -%}
+      {%- assign parts = post.content | split: 'id="tldr"' -%}
+      {%- if parts.size > 1 -%}
+        {%- assign section = parts[1] | split: '<h2' | first -%}
+        {%- assign paragraphs = section | split: '<p>' -%}
+        {%- if paragraphs.size > 1 -%}
+          {%- assign preview = paragraphs[1] | split: '</p>' | first -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- if parts.size == 1 -%}
+        {%- comment -%} "TLDR;" as a plain first paragraph instead of a heading {%- endcomment -%}
+        {%- assign paragraphs = post.content | split: '<p>' -%}
+        {%- assign first_text = paragraphs[1] | strip_html | strip | downcase | remove: ';' | remove: ':' -%}
+        {%- if first_text == 'tldr' -%}
+          {%- assign preview = paragraphs[2] | split: '</p>' | first -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- if preview == '' -%}
+        {%- assign preview = post.description | default: post.excerpt -%}
+      {%- endif -%}
+      {%- assign preview = preview | strip_html | normalize_whitespace | truncatewords: 35 -%}
+      <li>
+        <small class="text-muted">{{ post.date | date: "%d.%m.%Y" }}</small>
+        <h3 class="h5"><a href="{{ post.external_url | default: post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p class="mb-0">{{ preview }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
