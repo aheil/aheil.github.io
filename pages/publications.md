@@ -75,6 +75,9 @@ weight: 3
 
 ## Fachartikel
 
+- Heil, A., Entwickeln für SailfishOS, web & mobile developer 01/2015, S. 72 ff.
+[Archiviertes Inhaltsverzeichnis](https://web.archive.org/web/20150601/http://www.webundmobile.de/Aktuelles-Heft/Inhalt-web-mobile-developer-1-2015-11009.html)
+
 - Heil, A., Den Kinderschuhen entwachsen - Statische Codeanalyse mit NDepend 5, dotnetpro 10/2014
 
 - Heil, A., Model-View-Whatever-Web, dotnetpro 03/2013
