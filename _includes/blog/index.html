@@ -1,7 +1,37 @@
-<div class="card-group mt-2">
+{%- comment -%}
+  Blog overview grouped by year. Only the newest year is open, the others open on click
+  or through the year links (/blog/#2019).
+{%- endcomment -%}
+{%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
 
-  {% for post in site.posts %}
-    {% include blog/post-card.html %}
+<nav class="blog-years px-3 mt-3" aria-label="Jahre">
+  {% for year in years %}
+  <a href="#{{ year.name }}">{{ year.name }}</a>
   {% endfor %}
-  
-</div>
+</nav>
+
+{% for year in years %}
+<details class="blog-year px-3 mt-3" id="{{ year.name }}"{% if forloop.first %} open{% endif %}>
+  <summary><h2 class="h4 d-inline mb-0">{{ year.name }}</h2> <small class="text-muted">{{ year.size }} {% if year.size == 1 %}Beitrag{% else %}Beiträge{% endif %}</small></summary>
+  <div class="row">
+    {% for post in year.items %}
+      {% include blog/post-card.html %}
+    {% endfor %}
+  </div>
+</details>
+{% endfor %}
+
+<script>
+  // Open the year that the URL points to
+  (function () {
+    function openYear() {
+      var year = document.getElementById(location.hash.slice(1));
+      if (year && year.tagName === 'DETAILS') {
+        year.open = true;
+        year.scrollIntoView();
+      }
+    }
+    window.addEventListener('hashchange', openYear);
+    openYear();
+  })();
+</script>
