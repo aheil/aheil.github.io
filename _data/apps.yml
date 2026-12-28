@@ -13,7 +13,7 @@
   url: /projects/gitleech
   tagline: Ganze GitLab-Gruppen in einem Archiv.
   description: Sichert einzelne GitLab-Projekte oder ganze Kursgruppen samt Untergruppen in einem geprüften Archiv.
-  platform: macOS, Linux
+  platform: macOS, Windows, Linux
   version: 0.3.0
 
 - id: eip-plantuml
