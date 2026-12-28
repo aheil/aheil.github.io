@@ -8,7 +8,7 @@ weight: 5
 
 # **Über mich**
 
-Mein Name ist **{{ site.author.name }}**,  ich bin Professor für Software Engineering an der Hochschule in Heilbronn und derzeit Studiengangleiter für dne [Studiengang Software Engineering Bachelor (SEB)]((https://www.hs-heilbronn.de/de/seb)). Zuvor war ich in der gleichen Position für den [Studiengang Medizinische Informatik Bachelor (MIB)](https://www.hs-heilbronn.de/de/mib), der in Heilbronn gemeinsam mit der Universität in Heidelberg gelehrt wird, verantwortlich.
+Mein Name ist **{{ site.author.name }}**,  ich bin Professor für Software Engineering an der Hochschule in Heilbronn und derzeit Studiengangleiter für dne [Studiengang Software Engineering Bachelor (SEB)](https://www.hs-heilbronn.de/de/seb). Zuvor war ich in der gleichen Position für den [Studiengang Medizinische Informatik Bachelor (MIB)](https://www.hs-heilbronn.de/de/mib), der in Heilbronn gemeinsam mit der Universität in Heidelberg gelehrt wird, verantwortlich.
 
 Ich habe an der Universität Karlsruhe (TH) Software Engineering und das Internet studiert und dort meinen Abschluss als Diplom-Informatiker erhalten und wurde an der Technischen Universität in Chemnitz im [Bereich Web Engineering](https://vsr.informatik.tu-chemnitz.de/) promoviert. Microsoft meinte ich bin so gut, dass ich ein Stipendium im [Microsoft Research PhD Scholarship Programme](https://www.microsoft.com/en-us/research/academic-program/phd-scholarship-europe-middle-east-africa/) erhielt. 
 
