@@ -2,6 +2,7 @@
 name:  fam-board
 title: fam-board
 tools: raspberry-pi
+featured: true
 image: /assets/img/famboard_dashboard.png
 description: Touch-Familien-Dashboard für den Raspberry Pi mit Familienkalender, Stundenplänen, Aufgabenlisten, Belohnungen und Essensplan.
 ---

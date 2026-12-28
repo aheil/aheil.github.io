@@ -5,9 +5,6 @@ sitemap: false
 
 // Site stylesheet: compiled by Jekyll to /aheil.css, partials live in _sass/
 
-// Custom Fonts
-@import url('https://fonts.googleapis.com/css?family=Poppins');
-
 /* iframes zentrieren */
 iframe {
   display: block;
@@ -15,6 +12,7 @@ iframe {
 }
 
 @import "variables",
+        "theme",
         "404",
         "base",
         "blog",
@@ -25,7 +23,6 @@ iframe {
         "projects",
         "timeline",
         "autumn",
-        "theme",
         "theme-dark",
         "testimonials",
         "affiliate";

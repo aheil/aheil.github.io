@@ -1,21 +1,46 @@
+.site-footer {
+  border-top: 1px solid var(--line);
+  background-color: var(--band);
+  color: var(--dim);
+  font-size: 14px;
+
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 32px;
+    padding-top: 22px;
+    padding-bottom: 30px;
+  }
+}
+
+.site-footer-legal {
+  padding: 11px 0;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -12px;
+}
+
 .social {
-  text-decoration: none !important;
-}
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--dim);
+  font-size: 20px;
 
-#attribution {
-  opacity: 0.5;
-  a {
+  &:hover {
+    color: var(--brand);
     text-decoration: none;
-    font-weight: bold;
   }
 }
 
-@media only screen and (min-width: 768px) {
-  #attribution {
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    position: fixed;
-    bottom: 120px;
-    right: 22px;
-  }
+// The GitHub color is almost black
+[data-theme="dark"] .social[href*="github"]:hover {
+  color: var(--ink);
 }

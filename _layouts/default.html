@@ -1,21 +1,17 @@
 <!DOCTYPE html>
-
-<!--
-  portfolYOU Jekyll theme by Youssef Raafat
-  Free for personal and commercial use under the MIT license
-  https://github.com/YoussefRaafatNasry/portfolYOU
--->
-
-<html lang="en" class="h-100">
+<html lang="de">
 
 {% include head.html %}
 
-<body class="h-100 d-flex flex-column">
+<body class="d-flex flex-column">
 
-  <main class="flex-shrink-0 container mt-5">
-    {% include navbar.html %}
+  {% include navbar.html %}
+
+  {%- comment -%} wide: true in the front matter lets a page use the full window width {%- endcomment %}
+  <main class="flex-grow-1 {% if page.wide %}w-100{% else %}container page-content{% endif %}">
     {{ content }}
   </main>
+
   {% include footer.html %}
 
   {% include scripts.html %}

@@ -1,21 +1,19 @@
-<div class="wow animated fadeIn" data-wow-delay=".15s">
-  <a href="{{ project_url }}" class="project card text-themed" {%- if external and site.open_new_tab -%} target="_blank" {%- endif -%}>
-    {%- if project_img -%}
-    <img id="{{ project_id }}-img" class="card-img-top" src="{{ project_img }}" alt="{{ project_name }}" />
-    {%- endif -%}
-    <div class="card-body">
-      <h5 id="{{ project_id }}-name" class="card-title">
-          {%- if project_type == "remote" -%}
-          <i class="fab fa-github" data-toggle="tooltip" data-placement="bottom" data-delay="250" title="GitHub Repository"></i> |&nbsp;
-          {%- endif -%}
-        {{ project_name }}
-      </h5>
-      <p id="{{ project_id }}-desc" class="card-text">{{ project_desc }}</p>
-      <p id="{{ project_id }}-tools" class="card-text">
-        {%- for tool in project_tools -%}
-        <span class="badge badge-pill text-primary border border-primary ml-1">{{ tool }}</span>
-        {%- endfor -%}
-      </p>
+<a href="{{ project_url }}" class="project tile {% if project_featured %}tile-full project-featured{% else %}tile-half{% endif %}" {%- if external and site.open_new_tab -%} target="_blank" {%- endif -%}>
+  {%- if project_img -%}
+  <div class="project-image{% if project.image_fit == 'contain' %} project-image-contain{% endif %}"><img id="{{ project_id }}-img" src="{{ project_img }}" alt=""></div>
+  {%- endif -%}
+  <div class="tile-text">
+    <h2 id="{{ project_id }}-name">
+      {%- if project_type == "remote" -%}
+      <i class="fab fa-github" title="GitHub Repository" aria-hidden="true"></i>&nbsp;
+      {%- endif -%}
+      {{ project_name }}
+    </h2>
+    <p id="{{ project_id }}-desc">{{ project_desc }}</p>
+    <div id="{{ project_id }}-tools" class="chips">
+      {%- for tool in project_tools -%}
+      <span class="chip">{{ tool }}</span>
+      {%- endfor -%}
     </div>
-  </a>
-</div>
+  </div>
+</a>

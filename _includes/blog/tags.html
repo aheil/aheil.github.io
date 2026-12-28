@@ -21,11 +21,11 @@
         {%- assign url = post.url | relative_url -%}
       {%- endif -%}
     <a href="{{ url }}"><li>{{ post.title }}</li></a>
-    <small class="text-muted"> - {{ post.date | date_to_long_string }}</small>
+    <small class="text-muted"> - {% include date_de.html date=post.date year=true %}</small>
     <br/>
     {%- endif -%}
   {% endfor %}
   </ol>
 </div>
-<hr class="bg-light">
+<hr>
 {% endfor %}

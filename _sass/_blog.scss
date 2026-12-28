@@ -1,77 +1,221 @@
-.search-box {
-  box-shadow: none !important;
-}
+// Latest posts on the landing page (_includes/blog/latest.html):
+// one large and one small tile in the first row, then two equal ones
+.latest-posts {
+  > li {
+    grid-column: span 3;
+  }
 
-.post.card {
-  border-radius: $rounded-borders;
-  text-decoration: none !important;
-  padding: 15px;
-  height: 100%;
+  > li:nth-child(1) {
+    grid-column: span 4;
+  }
 
-  .card-footer {
-    font-size: 14px;
-    margin: 0 -15px -15px -15px;
-    padding: 15px 35px;
+  > li:nth-child(2) {
+    grid-column: span 2;
+  }
+
+  .tile-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .tile-lead {
+    .tile-image {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      padding: 36px 40px;
+      border-bottom: 1px solid var(--line);
+      background-color: #fff;
+    }
+
+    .tile-image img {
+      height: 270px;
+      aspect-ratio: auto;
+      object-fit: contain;
+    }
+
+    h3 {
+      font-size: 30px;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    > li:nth-child(n) {
+      grid-column: span 6;
+    }
+
+    .tile-lead .tile-image {
+      padding: 24px;
+    }
+
+    .tile-lead .tile-image img {
+      height: 200px;
+    }
   }
 }
 
-.post-metadata {
-  font-size: 14px;
-  margin-top: -6px;
+// Blog overview (_includes/blog/index.html)
+.blog-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
 
-  .tag:hover {
-    background-color: $primary;
-    color: white !important;
+  .page-title {
+    margin: 0;
   }
 }
 
-// Latest posts on the landing page (_includes/blog/latest.html)
-.latest-posts li {
-  padding: 1rem 0;
-  border-top: 1px solid rgba($secondary, 0.3);
+.blog-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
 }
 
-// Blog overview grouped by year (_includes/blog/index.html)
-// Bar across the content that stays at the top of the window, dark background in _theme-dark.scss
+#search-input {
+  width: 280px;
+  max-width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background-color: var(--bg);
+  color: var(--ink);
+
+  &::placeholder {
+    color: var(--dim);
+  }
+}
+
+// Year bar, stays below the site header while scrolling
 .blog-years {
   position: sticky;
-  top: 0;
+  top: $header-height;
   z-index: 10;
-  display: flex;
-  justify-content: center;
-  margin-top: 1rem;
-  padding: 0.75rem 0;
-  background-color: white;
-  border-bottom: 1px solid rgba($secondary, 0.3);
-
-  .btn {
-    border-radius: $rounded-borders - 5px;
-  }
+  margin: 20px -24px 0;
+  padding: 12px 24px;
+  background-color: var(--bg);
 }
 
-.blog-years-window {
-  width: 7rem;
-  margin: 0 0.4rem;
-  overflow: hidden;
-  border-radius: $rounded-borders - 5px;
-}
-
-// Newest year first in the markup but on the right, so older years slide in from the left
 .blog-years-track {
+  position: relative;
   display: flex;
-  flex-direction: row-reverse;
-  transition: transform 0.35s;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px;
+  overflow-x: auto;
+  border-radius: 13px;
+  background-color: var(--fill);
+  scrollbar-width: none;
 
-  .btn {
-    flex: 0 0 100%;
-    font-weight: bold;
-  }
+  a {
+    flex: none;
+    min-width: 68px;
+    padding: 0 14px;
+    border-radius: 10px;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 40px;
+    text-align: center;
+    text-decoration: none;
 
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+
+    &[aria-current] {
+      background-color: var(--bg);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+      font-weight: 600;
+    }
   }
+}
+
+[data-theme="dark"] .blog-years-track a[aria-current] {
+  background-color: #48484c;
 }
 
 .blog-year {
-  scroll-margin-top: 5.5rem; // room for the sticky year bar
+  scroll-margin-top: 22rem; // links to a year keep the page head in view
+
+  h2 {
+    margin: 32px 0 0;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    font-size: 32px;
+  }
+}
+
+.post-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 200px;
+  gap: 28px;
+  align-items: baseline;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+
+  time,
+  .post-row-tags {
+    color: var(--dim);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 23px;
+  }
+
+  h3 a {
+    color: var(--ink);
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: var(--dim);
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
+.blog-empty {
+  margin-top: 52px;
+  color: var(--dim);
+  font-size: 21px;
+}
+
+// Single post (_layouts/post.html)
+.post-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin: 20px 0 28px;
+  color: var(--dim);
+  font-size: 15px;
+}
+
+.post-back {
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+.tldr {
+  margin: 0 0 32px;
+  padding: 26px 30px;
+  border-radius: 22px;
+  background-color: var(--fill);
+
+  > :last-child {
+    margin-bottom: 0;
+  }
 }

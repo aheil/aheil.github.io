@@ -1,96 +1,116 @@
 {%- comment -%}
-  Blog overview: all posts on one continuous page, grouped by year.
-  The year picker at the top shows one year at a time. The arrows jump straight
-  to the next year, a click on the year returns to its start (/blog/#2019). The bar sticks to the top and follows while scrolling.
+  Blog overview: all posts on one page, grouped by year.
+  The year bar shows a single year (/blog/#2019) or all of them, the search field filters by title,
+  description and tags. Without JavaScript the year links simply jump to the year.
 {%- endcomment -%}
 {%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
 
-<nav class="blog-years" aria-label="Jahre">
-  <button type="button" class="btn btn-outline-primary" data-step="1" title="Älteres Jahr" aria-label="Älteres Jahr">
-    <i class="fas fa-arrow-left"></i>
-  </button>
-  <div class="blog-years-window">
-    <div class="blog-years-track">
-      {% for year in years %}
-      <a class="btn btn-primary" href="#{{ year.name }}" title="Zu {{ year.name }} springen">{{ year.name }}</a>
-      {% endfor %}
-    </div>
+<div class="blog-head">
+  <h1 class="page-title">{{ page.title }}</h1>
+  <div class="blog-tools">
+    <label class="sr-only" for="search-input">Einträge durchsuchen</label>
+    <input id="search-input" type="search" placeholder="Einträge durchsuchen" autocomplete="off">
+    <a href="{{ '/blog/tags' | relative_url }}">Tags</a>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
   </div>
-  <button type="button" class="btn btn-outline-primary invisible" data-step="-1" title="Neueres Jahr" aria-label="Neueres Jahr">
-    <i class="fas fa-arrow-right"></i>
-  </button>
+</div>
+
+<nav class="blog-years" aria-label="Jahre">
+  <div class="blog-years-track">
+    <a href="#alle" data-year="" aria-current="true">Alle</a>
+    {% for year in years %}
+    <a href="#{{ year.name }}" data-year="{{ year.name }}">{{ year.name }}</a>
+    {% endfor %}
+  </div>
 </nav>
 
 {% for year in years %}
-<section class="blog-year px-3 mt-4" id="{{ year.name }}">
-  <h2 class="h4 mb-0">{{ year.name }}</h2>
-  <div class="row">
-    {% for post in year.items %}
-      {% include blog/post-card.html %}
-    {% endfor %}
-  </div>
+<section class="blog-year" id="{{ year.name }}">
+  <h2>{{ year.name }}</h2>
+  {% for post in year.items %}
+  <article class="post-row">
+    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{% include date_de.html date=post.date %}</time>
+    <div>
+      <h3><a href="{{ post.external_url | default: post.url | relative_url }}" {%- if post.external_url and site.open_new_tab -%} target="_blank" {%- endif -%}>{{ post.title }}</a></h3>
+      <p>
+        {%- if post.description -%}
+        {{ post.description }}
+        {%- else -%}
+        {{ post.content | strip_html | truncatewords: 25 }}
+        {%- endif -%}
+      </p>
+    </div>
+    <div class="post-row-tags">{{ post.tags | join: ', ' }}</div>
+  </article>
+  {% endfor %}
 </section>
 {% endfor %}
 
+<p class="blog-empty" role="status" hidden>Keine Einträge gefunden.</p>
+
 <script>
   (function () {
-    var nav = document.querySelector('.blog-years');
-    var track = nav.querySelector('.blog-years-track');
-    var links = Array.from(track.children); // newest year first
-    var arrows = Array.from(nav.querySelectorAll('button'));
-    var sections = Array.from(document.querySelectorAll('.blog-year'));
-    var shown = 0;   // year in the picker
-    var reading = 0; // year at the current scroll position
-
-    function show(index) {
-      shown = index;
-      track.style.transform = 'translateX(' + index * 100 + '%)';
-      links.forEach(function (link, i) {
-        link.tabIndex = i === index ? 0 : -1;
-        link.setAttribute('aria-hidden', i !== index);
-      });
-      arrows.forEach(function (arrow) {
-        arrow.classList.toggle('invisible', !links[index + Number(arrow.dataset.step)]);
-      });
-    }
-
-    function yearAtScrollPosition() {
-      // The oldest year can be too short to reach the top of the window
-      var root = document.documentElement;
-      if (window.scrollY + window.innerHeight >= root.scrollHeight - 2) return sections.length - 1;
-
-      var line = nav.getBoundingClientRect().bottom + 40;
-      var index = 0;
-      sections.forEach(function (section, i) {
-        if (section.getBoundingClientRect().top <= line) index = i;
-      });
-      return index;
-    }
-
-    function jumpTo(index) {
-      show(index);
-      history.replaceState(null, '', links[index].hash);
-      sections[index].scrollIntoView();
-      reading = yearAtScrollPosition(); // keeps the chosen year if it can't reach the top
-    }
-
-    arrows.forEach(function (arrow) {
-      arrow.addEventListener('click', function () {
-        jumpTo(shown + Number(arrow.dataset.step));
-        // Keep the keyboard focus when the arrow disappears at either end
-        if (arrow.classList.contains('invisible')) links[shown].focus({ preventScroll: true });
-      });
+    var input = document.getElementById('search-input');
+    var track = document.querySelector('.blog-years-track');
+    var links = Array.from(track.children);
+    var empty = document.querySelector('.blog-empty');
+    var sections = Array.from(document.querySelectorAll('.blog-year')).map(function (section) {
+      return {
+        element: section,
+        rows: Array.from(section.querySelectorAll('.post-row')).map(function (row) {
+          return { element: row, text: row.textContent.toLowerCase() };
+        })
+      };
     });
+    var year = '';
 
-    // Follow only when another year is reached, so that small scrolls don't undo a jump
-    window.addEventListener('scroll', function () {
-      var index = yearAtScrollPosition();
-      if (index !== reading) {
-        reading = index;
-        show(index);
-      }
-    }, { passive: true });
+    function filter() {
+      var query = input.value.trim().toLowerCase();
+      var found = false;
+      sections.forEach(function (section) {
+        var any = false;
+        if (!year || section.element.id === year) {
+          section.rows.forEach(function (row) {
+            var match = row.text.includes(query);
+            row.element.hidden = !match;
+            any = any || match;
+          });
+        }
+        section.element.hidden = !any;
+        found = found || any;
+      });
+      empty.hidden = found;
+    }
 
-    show(0);
+    function select(value) {
+      year = value;
+      links.forEach(function (link) {
+        var active = link.dataset.year === year;
+        if (active) {
+          link.setAttribute('aria-current', 'true');
+          track.scrollLeft = link.offsetLeft - (track.clientWidth - link.offsetWidth) / 2;
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+      filter();
+    }
+
+    function fromHash() {
+      var value = location.hash.slice(1);
+      select(links.some(function (link) { return link.dataset.year === value; }) ? value : '');
+    }
+
+    track.addEventListener('click', function (event) {
+      var link = event.target.closest('a');
+      if (!link) return;
+      event.preventDefault();
+      history.replaceState(null, '', link.dataset.year ? link.hash : location.pathname);
+      select(link.dataset.year);
+      window.scrollTo(0, 0);
+    });
+    input.addEventListener('input', filter);
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
   })();
 </script>

@@ -1,17 +1,23 @@
-<nav class="navbar navbar-expand-lg navbar-themed">
+<header class="site-header">
+<nav class="navbar navbar-expand-lg container" aria-label="Hauptmenü">
 
-  <a class="navbar-brand" href="{{ site.baseurl }}/"><h5><b>{{ site.title }}</b></h5></a>
+  <a class="navbar-brand" href="{{ site.baseurl }}/">{{ site.title }}</a>
 
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-    <i class="fas fa-1x fa-bars text-themed"></i>
-  </button>
+  <div class="site-header-buttons">
+    <button type="button" id="theme-toggler" class="icon-button" onclick="toggleTheme()" aria-label="Hell oder dunkel" title="Hell oder dunkel">
+      <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+    </button>
+    <button type="button" class="navbar-toggler icon-button" data-toggle="collapse" data-target="#site-menu" aria-controls="site-menu" aria-expanded="false" aria-label="Menü">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 7h16M2 13h16"/></svg>
+    </button>
+  </div>
 
-  <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-    <div class="navbar-nav ml-auto">
+  <div class="collapse navbar-collapse" id="site-menu">
+    <div class="navbar-nav mx-auto">
 
       {%- assign filtered_pages = site.html_pages | where: 'nav', true | sort: 'weight' -%}
 
-      {% for html_page in filtered_pages %}  
+      {% for html_page in filtered_pages %}
 
         {%- if page.url contains html_page.url -%}
           {%- assign active_status = "active" -%}
@@ -29,8 +35,8 @@
 
       {% endfor %}
 
-      <span id="theme-toggler" class="nav-item nav-link" role="button" onclick="toggleTheme()"></span>
     </div>
   </div>
 
 </nav>
+</header>

@@ -1,32 +1,41 @@
 ---
-layout: page
+layout: default
 ---
 
-<h1><b>{{ page.title }}</b></h1>
+<article class="markdown-body post-body">
 
-<p class="post-metadata text-muted">
-  {{ page.date | date_to_long_string }} -  
-  <b>
-  {%- assign words = content | number_of_words -%}
-  {%- if words < 360 -%}
-    weniger als 1 Minute Lesezeit
-  {%- else -%}
-    ca. {{ words | divided_by: 180 }} Lesezeit
-  {%- endif -%}
-  </b>
+  <p class="post-back"><a href="{{ '/blog/' | relative_url }}">Blog</a></p>
 
-  <br>
+  <h1>{{ page.title }}</h1>
 
-  {%- if page.tags != empty -%}
-    Tags: 
-    {% for tag in page.tags %}
-    <a class="text-decoration-none no-underline" href="{{ tag | slugify | prepend:'/blog/tags#' | relative_url }}">
-      <span class="tag badge badge-pill text-primary border border-primary">{{ tag }}</span>
-    </a>
-    {% endfor %}
-  {%- endif -%}
+  <div class="post-metadata">
+    <span>
+      {% include date_de.html date=page.date year=true %},
+      {% assign words = content | number_of_words -%}
+      {%- if words < 360 -%}
+        weniger als 2 Minuten Lesezeit
+      {%- else -%}
+        ca. {{ words | divided_by: 180 }} Minuten Lesezeit
+      {%- endif -%}
+    </span>
+    {%- if page.tags.size > 0 %}
+    <span class="chips">
+      {%- for tag in page.tags -%}
+      <a class="chip" href="{{ tag | slugify | prepend: '/blog/tags#' | relative_url }}">{{ tag }}</a>
+      {%- endfor -%}
+    </span>
+    {%- endif %}
+  </div>
 
-</p>
+  {%- comment -%} The tl;dr section up to the next heading gets its own box {%- endcomment -%}
+  {%- assign parts = content | split: '<h2 id="tldr">' -%}
+  {%- if parts.size == 2 and parts[1] contains '<h2' -%}
+    {%- assign tldr = parts[1] | split: '<h2' | first %}
+  {{ parts[0] }}
+  <section class="tldr"><h2 id="tldr">{{ tldr }}</section>
+  {{ parts[1] | remove_first: tldr }}
+  {%- else %}
+  {{ content }}
+  {%- endif %}
 
-{{ content }}
-
+</article>

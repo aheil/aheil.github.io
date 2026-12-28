@@ -1,0 +1,13 @@
+{%- comment -%} Project with "featured: true" in its front matter, shown large on the start page {%- endcomment -%}
+{%- assign project = site.projects | where: "featured", true | first -%}
+{%- if project -%}
+<section class="featured container">
+  <h2>{{ project.name }}</h2>
+  <p class="lead-text">{{ project.description }}</p>
+  <p class="featured-links">
+    <a href="{{ project.external_url | default: project.url | relative_url }}">Mehr zu {{ project.name }}</a>
+    <a href="{{ '/projekte/' | relative_url }}">Alle Projekte</a>
+  </p>
+  <img class="device" src="{{ project.image | relative_url }}" alt="{{ project.name }}">
+</section>
+{%- endif -%}

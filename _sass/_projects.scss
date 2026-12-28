@@ -1,16 +1,100 @@
-.project.card {
-  border-radius: $rounded-borders;
-  text-decoration: none !important;
-  margin: 10px auto;
+.project-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: #fff;
+  object-fit: cover;
+  object-position: top;
+}
 
-  .card-img-top {
-    border-radius: $rounded-borders $rounded-borders 0 0;
+// Logos: image_fit: contain in the front matter of the project
+.project-image-contain img {
+  object-fit: contain;
+  object-position: center;
+}
+
+// Black frame around the screenshot of a display
+.device,
+.project-featured .project-image img {
+  border-style: solid;
+  border-color: #111113;
+}
+
+.project-featured {
+  .tile-text h2 {
+    font-size: 40px;
   }
 
-  transition: transform 400ms;
+  .project-image {
+    padding: 30px;
 
-  &:hover:not(.post) {
-    transform: translateY(-8px);
-    box-shadow: -2px 8px 40px -12px rgba(0, 0, 0, 0.24);
+    img {
+      height: auto;
+      aspect-ratio: auto;
+      border-width: 8px;
+      border-radius: 14px;
+    }
   }
+
+  @media (min-width: 768px) {
+    flex-direction: row-reverse;
+    align-items: center;
+
+    .project-image {
+      flex: 3 1 0;
+    }
+
+    .tile-text {
+      flex: 2 1 0;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .project-image {
+      padding-bottom: 0;
+    }
+  }
+}
+
+// A single tile in the last row takes the full width (the featured tile comes first)
+.tile-half:last-child:nth-child(even) {
+  grid-column: span 6;
+}
+
+// Featured project on the start page
+.featured {
+  padding-top: clamp(48px, 7vw, 96px);
+  padding-bottom: clamp(48px, 7vw, 96px);
+  text-align: center;
+
+  h2 {
+    margin-bottom: 14px;
+    font-size: clamp(36px, 5.6vw, 64px);
+    letter-spacing: -0.03em;
+  }
+
+  .lead-text {
+    max-width: 34em;
+    margin: 0 auto 14px;
+  }
+
+  .device {
+    display: block;
+    width: 100%;
+    margin-top: 44px;
+    border-width: clamp(7px, 1.4vw, 18px);
+    border-radius: clamp(14px, 2.4vw, 28px);
+  }
+}
+
+.featured-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin: 0;
+}
+
+[data-theme="dark"] .featured .device {
+  box-shadow: 0 0 0 1px var(--line);
 }

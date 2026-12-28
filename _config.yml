@@ -72,6 +72,7 @@ exclude:
   - README.md
   - CONTRIBUTING.md
   - LICENSE
+  - THIRD-PARTY-LICENSES
   - "*.log"
   - assets/raw
   - Gemfile

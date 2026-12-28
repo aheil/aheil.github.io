@@ -1,7 +1,38 @@
 
-<div class="card-columns m-3 mt-5">
+<div class="band">
+<div class="container">
+<h1 class="page-title">{{ page.title }}</h1>
+<div class="tiles">
+
+  <!-- Local Projects -->
+  {%- comment -%} Projects with "featured: true" come first {%- endcomment -%}
+  {%- assign featured = site.projects | where: "featured", true -%}
+  {%- assign others = site.projects | where_exp: "item", "item.featured != true" -%}
+  {%- assign local_projects = featured | concat: others -%}
+  {% for project in local_projects %}
+
+    {%- assign project_type  = "local" -%}
+    {%- assign project_featured = project.featured -%}
+    {%- assign project_id    = project.name | slugify -%}
+    {%- assign project_img   = project.image -%}
+    {%- assign project_name  = project.name -%}
+    {%- assign project_desc  = project.description -%}
+    {%- assign project_tools = project.tools -%}
+
+    {%- if project.external_url -%}
+      {%- assign project_url = project.external_url -%}
+      {%- assign external    = true -%}
+    {%- else -%}
+      {%- assign project_url = project.url | relative_url -%}
+      {%- assign external    = false -%}
+    {%- endif -%}
+
+    {% include projects/project-card.html %}
+
+  {% endfor %}
 
   <!-- Remote Projects -->
+  {%- assign project_featured = false -%}
   {% for remote_project in page.remote_projects %}
 
     {%- if site.local_preview -%}
@@ -54,26 +85,6 @@
 
   {% endfor %}
 
-  <!-- Local Projects -->
-  {% for project in site.projects %}
-
-    {%- assign project_type  = "local" -%}
-    {%- assign project_id    = project.name | slugify -%}
-    {%- assign project_img   = project.image -%}
-    {%- assign project_name  = project.name -%}
-    {%- assign project_desc  = project.description -%}
-    {%- assign project_tools = project.tools -%}
-
-    {%- if project.external_url -%}
-      {%- assign project_url = project.external_url -%}
-      {%- assign external    = true -%}
-    {%- else -%}
-      {%- assign project_url = project.url | relative_url -%}
-      {%- assign external    = false -%}
-    {%- endif -%}
-
-    {% include projects/project-card.html %}
-
-  {% endfor %}
-
+</div>
+</div>
 </div>

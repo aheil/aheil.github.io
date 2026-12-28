@@ -1,35 +1,77 @@
-.link-after {
-  content: "";
-  display: block;
-  height: 0.15em;
-  background: $primary;
-}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--glass);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
 
-.nav-link,
-.navbar-brand {
-  &::after {
-    @extend .link-after;
-    width: 0;
-    transition: width 0.35s;
+  .navbar {
+    min-height: $header-height;
+    padding-top: 0;
+    padding-bottom: 0;
   }
 
-  &:hover::after {
-    width: 100%;
+  .navbar-brand {
+    padding: 0;
+    color: var(--ink);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-link {
+    color: var(--ink);
+    font-size: 14px;
+
+    &.active {
+      font-weight: 600;
+    }
   }
 }
 
-.nav-item.active {
-  font-weight: bold;
+.site-header-buttons {
+  display: flex;
+  margin-right: -12px;
+}
 
-  &::after {
-    @extend .link-after;
-    width: 100% !important;
+.icon-button {
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+
+#theme-toggler {
+  display: inline-flex;
+}
+
+@media (min-width: 992px) {
+  // Menu in the middle, buttons on the right
+  .site-header-buttons {
+    order: 3;
+  }
+
+  .site-header .navbar-nav {
+    gap: 12px;
   }
 }
 
-.navbar-brand {
-  margin-bottom: -14px;
-  &::after {
-    margin-top: -0.25em;
+@media (max-width: 991.98px) {
+  .site-header .navbar-toggler {
+    display: inline-flex;
+  }
+
+  .site-header .navbar-nav {
+    padding-bottom: 20px;
+  }
+
+  .site-header .nav-link {
+    font-size: 24px;
   }
 }

@@ -1,28 +1,54 @@
-// Fine Circle Responsive Image
-// Inspired by https://stackoverflow.com/a/6615994/10194811
+.landing {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 40px;
+  align-items: center;
+  padding-top: clamp(28px, 5vw, 64px);
+  padding-bottom: clamp(48px, 7vw, 88px);
 
-#container {
-  display: inline-block;
-  position: relative;
+  h1 {
+    margin: 0;
+    font-size: clamp(44px, 6.6vw, 80px);
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+
+    span {
+      display: block;
+      color: var(--dim);
+    }
+  }
+
+  .lead-text {
+    max-width: 30em;
+    margin: 24px 0 30px;
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.landing-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 26px;
+}
+
+.landing-image {
+  display: block;
   width: 100%;
-}
-
-#dummy {
-  padding-top: 100%; /* 1:1 aspect ratio */
-}
-
-#element {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-}
-
-.circle-image {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
+  aspect-ratio: 1;
+  border-radius: 36px;
   object-fit: cover;
-  object-position: center;
+}
+
+// One portrait per theme, light before JavaScript sets data-theme
+.dark-mode-image,
+[data-theme="dark"] .light-mode-image {
+  display: none;
+}
+
+[data-theme="dark"] .dark-mode-image {
+  display: block;
 }

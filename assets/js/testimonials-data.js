@@ -1,6 +1,6 @@
 // Testimonials shown by <student-testimonials>.
 // Fields: text (required), origin (required, e.g. university),
-//         name (optional, falls back to "Anonym"), image (optional URL, falls back to head outline).
+//         name (optional), image (optional URL).
 // TODO: placeholders - replace with real testimonials.
 window.TESTIMONIALS = [
   {

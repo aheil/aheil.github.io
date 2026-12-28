@@ -1,0 +1,4 @@
+{%- comment -%} German date without locale support in Liquid. Parameters: date, year (true adds the year) {%- endcomment -%}
+{%- assign months = "Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember" | split: "," -%}
+{%- assign month = include.date | date: "%-m" | minus: 1 -%}
+{{ include.date | date: "%-d" }}. {{ months[month] }}{% if include.year %} {{ include.date | date: "%Y" }}{% endif %}

@@ -8,26 +8,38 @@
   }
 }
 
-#theme-toggler:before {
-  @include themed(content, "🌙", "🌞");
+// Colors of the whole site. Use these variables instead of fixed values.
+:root {
+  color-scheme: light;
+  --bg: #fff;                          // page
+  --band: #f5f5f7;                     // full-width bands and footer
+  --tile: #fff;                        // tiles on a band
+  --fill: #f3f3f5;                     // code blocks, tl;dr box, controls
+  --ink: #1d1d1f;                      // text
+  --dim: #6b6b70;                      // secondary text
+  --line: #d9d9de;                     // hairlines
+  --link: #0066cc;                     // links
+  --accent: #0071e3;                   // filled buttons
+  --glass: rgba(255, 255, 255, 0.8);   // sticky bars
 }
 
-.navbar-themed {
-  .navbar-brand,
-  .navbar-nav .nav-link.active {
-    @include themed(color, $text-black, $text-white);
-  }
-
-  .navbar-nav .nav-link {
-    @include themed(color, rgba($text-black, 0.5), rgba($text-white, 0.5));
-  }
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000;
+  --band: #000;
+  --tile: #1c1c1e;
+  --fill: #1c1c1e;
+  --ink: #f5f5f7;
+  --dim: #a1a1a6;
+  --line: #38383b;
+  --link: #4aa8ff;
+  --glass: rgba(22, 22, 23, 0.8);
 }
 
 .text-themed {
-  @include themed(color, $text-black, $text-white);
+  color: var(--ink);
 }
 
 .bg-themed {
-  @include themed(background-color, $light, $dark);
+  background-color: var(--fill);
 }
-

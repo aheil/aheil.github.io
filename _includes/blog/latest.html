@@ -4,17 +4,15 @@
   kramdown gives all spellings in use (tl;dr, TLDR;, tldr;) the id "tldr".
   Only .md files are listed, because Jekyll also publishes files such as _posts/*.draft.
 {%- endcomment -%}
-{%- assign limit = include.limit | default: 5 -%}
+{%- assign limit = include.limit | default: 4 -%}
 {%- assign latest_posts = site.posts | where_exp: "item", "item.path contains '.md'" -%}
-<section class="latest-posts col-lg-8 mx-auto mt-5">
-  <div class="d-flex justify-content-between align-items-baseline">
-    <h2 class="h4 mb-0">Aktuelle Blogeinträge</h2>
-    <span class="text-nowrap ml-3">
-      <a href="{{ '/blog/' | relative_url }}">Alle Einträge</a>
-      <a class="ml-2" href="{{ '/feed.xml' | relative_url }}" title="RSS-Feed" aria-label="RSS-Feed"><i class="fas fa-rss"></i></a>
-    </span>
+<section class="band">
+<div class="container">
+  <div class="section-head">
+    <h2 class="section-title">Aktuelle Blogeinträge</h2>
+    <a href="{{ '/blog/' | relative_url }}">Alle Einträge</a>
   </div>
-  <ul class="list-unstyled mt-3">
+  <ul class="latest-posts tiles">
     {% for post in latest_posts limit: limit %}
       {%- assign preview = '' -%}
       {%- assign parts = post.content | split: 'id="tldr"' -%}
@@ -33,15 +31,35 @@
           {%- assign preview = paragraphs[2] | split: '</p>' | first -%}
         {%- endif -%}
       {%- endif -%}
+      {%- comment -%} The first post is shown large with its tl;dr, the others with their short description {%- endcomment -%}
+      {%- if preview == '' or forloop.first == false -%}
+        {%- assign preview = post.description | default: preview -%}
+      {%- endif -%}
       {%- if preview == '' -%}
-        {%- assign preview = post.description | default: post.excerpt -%}
+        {%- assign preview = post.excerpt -%}
       {%- endif -%}
       {%- assign preview = preview | strip_html | normalize_whitespace | truncatewords: 35 -%}
+      {%- comment -%} First image of the post, only for the first row {%- endcomment -%}
+      {%- assign image = '' -%}
+      {%- if forloop.index <= 2 -%}
+        {%- assign image_parts = post.content | split: '<img src="' -%}
+        {%- if image_parts.size > 1 -%}
+          {%- assign image = image_parts[1] | split: '"' | first -%}
+        {%- endif -%}
+      {%- endif -%}
       <li>
-        <small class="text-muted">{{ post.date | date: "%d.%m.%Y" }}</small>
-        <h3 class="h5"><a href="{{ post.external_url | default: post.url | relative_url }}">{{ post.title }}</a></h3>
-        <p class="mb-0">{{ preview }}</p>
+        <a class="tile{% if forloop.first %} tile-lead{% endif %}" href="{{ post.external_url | default: post.url | relative_url }}">
+          {%- if image != '' %}
+          <div class="tile-image"><img src="{{ image }}" alt=""></div>
+          {%- endif %}
+          <div class="tile-text">
+            <small>{% include date_de.html date=post.date year=true %}</small>
+            <h3>{{ post.title }}</h3>
+            <p>{{ preview }}</p>
+          </div>
+        </a>
       </li>
     {% endfor %}
   </ul>
+</div>
 </section>

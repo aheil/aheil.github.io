@@ -60,13 +60,7 @@ class StudentTestimonials extends HTMLElement {
   }
 
   avatar(item) {
-    if (item.image) {
-      return `<img class="avatar" src="${this.esc(item.image)}" alt="" loading="lazy">`;
-    }
-    return `<svg class="avatar" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="8" r="4"></circle>
-      <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
-    </svg>`;
+    return item.image ? `<img class="avatar" src="${this.esc(item.image)}" alt="" loading="lazy">` : "";
   }
 
   esc(value) {
@@ -75,51 +69,55 @@ class StudentTestimonials extends HTMLElement {
     return el.innerHTML.replace(/"/g, "&quot;");
   }
 
+  card(item) {
+    const source = [item.name, item.origin].filter(Boolean).map((v) => this.esc(v)).join(", ");
+    return `<figure>
+        <blockquote>„${this.esc(item.text)}“</blockquote>
+        <figcaption>${this.avatar(item)}<span>${source}</span></figcaption>
+      </figure>`;
+  }
+
+  // Shows the current testimonial and the next two, on narrow screens only the current one
   render() {
-    const item = this.items[this.index];
+    const count = Math.min(3, this.items.length);
+    const cards = Array.from({ length: count }, (_, i) => this.items[(this.index + i) % this.items.length]);
     this.shadowRoot.innerHTML = `
       <style>
-        :host { display: block; max-width: 640px; margin: 2rem auto; }
+        :host { display: block; margin-top: 28px; }
+        .cards { display: grid; grid-template-columns: repeat(${count}, minmax(0, 1fr)); gap: 20px; min-height: 420px; }
         figure {
-          margin: 0; padding: 1.5rem; text-align: center;
-          background: var(--st-bg, #f5f5f5);
-          color: var(--st-text, #212529);
-          border: 1px solid var(--st-border, #e0e0e0);
-          border-radius: 15px;
+          margin: 0; padding: 30px; border-radius: 28px;
+          display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+          background: var(--st-bg, #fff);
+          color: var(--st-text, #1d1d1f);
         }
-        .avatar {
-          width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
-          display: block; margin: 0 auto 1rem;
-          box-sizing: border-box;
-          border: 2px solid var(--st-accent, #6c757d);
+        blockquote {
+          margin: 0; font-size: 21px; font-weight: 500; line-height: 1.35;
+          letter-spacing: -0.012em; overflow-wrap: break-word; hyphens: auto;
         }
-        svg.avatar { fill: none; stroke: var(--st-accent, #6c757d); stroke-width: 1.5; padding: 10px; }
-        blockquote { margin: 0 0 1rem; font-style: italic; }
-        figcaption { font-size: 0.9rem; color: var(--st-muted, #6c757d); }
-        .name { font-weight: 600; color: var(--st-text, #212529); }
-        .dots { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
-        .dot {
-          width: 10px; height: 10px; padding: 0; border-radius: 50%; cursor: pointer;
-          border: 1px solid var(--st-accent, #6c757d); background: transparent;
+        figcaption { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--st-muted, #6b6b70); }
+        .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+        .dots { display: flex; justify-content: center; margin-top: 16px; }
+        .dot { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
+        .dot::before {
+          content: ""; display: block; width: 8px; height: 8px; margin: auto; border-radius: 50%;
+          background: var(--st-accent, #6b6b70); opacity: 0.35;
         }
-        .dot[aria-current="true"] { background: var(--st-accent, #6c757d); }
+        .dot[aria-current="true"]::before { opacity: 1; }
+        @media (max-width: 767.98px) {
+          .cards { grid-template-columns: minmax(0, 1fr); }
+          figure:nth-child(n + 2) { display: none; }
+        }
       </style>
-      <figure>
-        ${this.avatar(item)}
-        <blockquote>${this.esc(item.text)}</blockquote>
-        <figcaption>
-          <span class="name">${this.esc(item.name || "Anonym")}</span>,
-          <span class="origin">${this.esc(item.origin)}</span>
-        </figcaption>
-        <div class="dots">
-          ${this.items
-            .map(
-              (_, i) =>
-                `<button class="dot" data-i="${i}" aria-label="Stimme ${i + 1} von ${this.items.length}" aria-current="${i === this.index}"></button>`
-            )
-            .join("")}
-        </div>
-      </figure>`;
+      <div class="cards">${cards.map((item) => this.card(item)).join("")}</div>
+      <div class="dots">
+        ${this.items
+          .map(
+            (_, i) =>
+              `<button class="dot" data-i="${i}" aria-label="Stimme ${i + 1} von ${this.items.length}" aria-current="${i === this.index}"></button>`
+          )
+          .join("")}
+      </div>`;
     this.shadowRoot.querySelectorAll(".dot").forEach((dot) =>
       dot.addEventListener("click", () => this.show(Number(dot.dataset.i)))
     );

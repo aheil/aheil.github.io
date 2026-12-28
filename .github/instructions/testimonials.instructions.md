@@ -21,24 +21,25 @@ Replaces the former newsletter block on the index page. Read this instead of re-
 ```js
 { text: "required", origin: "required (university)", name: "optional", image: "optional URL" }
 ```
-- No `name` -> shown as "Anonym" (set in `render()` of `testimonials.js`).
-- No `image` -> round head-outline SVG (`avatar()`).
+- No `name` -> only the origin is shown.
+- No `image` -> no picture.
 - Current entries are placeholders ("Platzhalter") until real ones are provided.
 
 ## Behavior
 
+- Shows three testimonials side by side (the current one and the next two), below 768 px only the current one.
 - Random start index on connect; dots below switch testimonials.
 - Auto-rotate every 8000 ms (`start()`); paused on hover/focus; disabled for `prefers-reduced-motion` or < 2 items.
 - Arrow keys (left/right) and touch swipe (>50px) navigate.
 - `show(i)` wraps around and re-renders the whole shadow DOM (no transition); restores focus to the active dot if focus was inside.
-- UI language: German only (`Anonym`, dot aria-label "Stimme n von N").
+- UI language: German only (dot aria-label "Stimme n von N").
 
 ## Theming
 
 - Site theme = `data-theme="light|dark"` on `<html>` (see `assets/js/theme.js`).
-- Shadow DOM reads inherited custom properties: `--st-bg`, `--st-text`, `--st-muted`, `--st-border`, `--st-accent`.
+- Shadow DOM reads inherited custom properties: `--st-bg`, `--st-text`, `--st-muted`, `--st-accent`.
 - Values are set in `_sass/_testimonials.scss`; change colors there, not in the component. Component CSS has light fallbacks.
-- `_testimonials.scss` uses `$dark-600`/`$dark-300` from `_theme-dark.scss`, so keep the import order.
+- The values repeat the site colors from `_sass/_theme.scss`. Change both together.
 
 ## Rules for changes
 
