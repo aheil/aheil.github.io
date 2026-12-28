@@ -1,0 +1,42 @@
+---
+name:  GitLeech
+title: GitLeech
+tools: [gitlab, python, macos, linux]
+image: /assets/img/gitleech.png
+description: Sichert einzelne GitLab-Projekte oder ganze Kursgruppen samt Untergruppen in einem geprüften Archiv, für macOS und Linux.
+---
+
+# GitLeech
+
+**GitLeech** sichert ein GitLab-Projekt oder eine ganze Gruppe mit allen Untergruppen in einem einzigen Archiv. Entstanden ist es, um vergangene Lehrveranstaltungen mit allen Studierendenprojekten aufzubewahren.
+
+[**GitLeech herunterladen**](/gitleech/) – für macOS (Apple Silicon und Intel) und Linux (64-Bit x86, ab Ubuntu 22.04)
+
+![GitLeech beim Sichern einer Kursgruppe](/assets/img/gitleech.png)
+
+## Was wird gesichert?
+
+- alle Git-Repositories mit vollständiger Historie
+- der GitLab-Export jedes Projekts, unter anderem mit Issues, Merge Requests, Kommentaren und Wiki
+- Projektdetails, Mitglieder, Pipelines und Jobs als JSON
+
+Nicht enthalten sind unter anderem Job-Logs, Artefakte, Registries und CI/CD-Variablen. Das fertige Archiv (`.tar.gz`) wird geprüft, bevor die temporären Dateien gelöscht werden.
+
+## Voraussetzungen
+
+- [Git](https://git-scm.com/downloads) ab Version 2.31
+- ein GitLab-Zugriffstoken mit dem Scope `api`
+- die Rolle Maintainer oder Owner in jedem Projekt
+
+Für den Export erzeugt der GitLab-Server pro Projekt eine Datei. Dabei kann GitLab E-Mails verschicken und einen vorhandenen Export ersetzen.
+
+## Erste Schritte
+
+1. GitLeech [herunterladen](/gitleech/) und entpacken.
+2. Die App starten. Blockiert macOS den ersten Start, unter *Systemeinstellungen → Datenschutz & Sicherheit* auf **Dennoch öffnen** klicken.
+3. Die Adresse des Projekts oder der Gruppe einfügen, das Token eingeben und den Zielordner wählen.
+4. Auf **Download and archive** klicken.
+
+Das Token wird nur für den Export verwendet und nicht gespeichert.
+
+GitLeech ist freie Software unter der [MIT-Lizenz](/gitleech/LICENSE.txt).
