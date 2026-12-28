@@ -14,7 +14,7 @@
   tagline: Ganze GitLab-Gruppen in einem Archiv.
   description: Sichert einzelne GitLab-Projekte oder ganze Kursgruppen samt Untergruppen in einem geprüften Archiv.
   platform: macOS, Windows, Linux
-  version: 0.3.0
+  version: 0.3.1
 
 - id: eip-plantuml
   name: EIP PlantUML Snippets
