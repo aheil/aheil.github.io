@@ -24,3 +24,12 @@
   description: Erweiterung für Visual Studio Code mit Snippets und MCP-Server, um Enterprise Integration Patterns mit PlantUML zu zeichnen.
   platform: VS Code
   version: 1.2.0
+
+- id: filedater
+  name: FileDater
+  icon: /assets/img/apps/filedater.svg
+  url: /blog/filedater
+  tagline: Datum und Status mit einem Rechtsklick.
+  description: Setzt das heutige Datum und PUB oder DRF vor den Dateinamen, direkt aus dem Kontextmenü von Explorer und Finder.
+  platform: Windows, macOS
+  version: 0.1.0
