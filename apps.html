@@ -1,0 +1,61 @@
+---
+layout: apps
+title: Apps von Andreas Heil
+description: Apps und Werkzeuge für Familie, Lehre und Softwareentwicklung.
+permalink: /apps/
+canonical: https://apps.aheil.de/
+---
+{%- comment -%} In the root because include_relative can't reach famboard/latest from pages/ {%- endcomment -%}
+{%- capture famboard_version -%}{% include_relative famboard/latest %}{%- endcapture -%}
+
+<h1>Apps von Andreas Heil</h1>
+<p class="lead-text">{{ page.description }}</p>
+
+{%- comment -%} Decorative grid of 12 x 3 tiles. Icons sit in the middle columns, the edges are cut off on phones. {%- endcomment %}
+<div class="apps-pattern" aria-hidden="true">
+  <svg viewBox="0 0 900 225" preserveAspectRatio="xMidYMid slice" focusable="false">
+    {%- assign shades = "11,24,7,16,0,11,24,16,7,0,24,11,16,0,11,24,7,16,11,0,24,7,16,24,7,16,24,0,11,7,16,24,11,16,0,7" | split: "," -%}
+    {%- for shade in shades -%}
+    {%- assign x = forloop.index0 | modulo: 12 | times: 75 | plus: 11 -%}
+    {%- assign y = forloop.index0 | divided_by: 12 | times: 75 | plus: 11 %}
+    {%- case forloop.index0 -%}
+    {%- when 4 -%}{%- assign app = site.data.apps[0] -%}
+    {%- when 19 -%}{%- assign app = site.data.apps[1] -%}
+    {%- when 27 -%}{%- assign app = site.data.apps[2] -%}
+    {%- else -%}{%- assign app = nil -%}
+    {%- endcase -%}
+    {%- if app %}
+    <image href="{{ app.icon | relative_url }}" x="{{ x }}" y="{{ y }}" width="53" height="53"/>
+    {%- elsif shade != "0" %}
+    <rect x="{{ x }}" y="{{ y }}" width="53" height="53" rx="12" fill-opacity="{{ shade | divided_by: 100.0 }}"/>
+    {%- endif -%}
+    {%- endfor %}
+  </svg>
+</div>
+
+<section class="apps-section" aria-labelledby="apps-title">
+  <h2 class="section-title" id="apps-title">Apps</h2>
+  <div class="app-cards">
+    {%- for app in site.data.apps %}
+    {%- assign version = app.version -%}
+    {%- if app.id == "fam-board" -%}{%- assign version = famboard_version | strip -%}{%- endif %}
+    <article class="app-card">
+      <img src="{{ app.icon | relative_url }}" width="64" height="64" alt="">
+      <div>
+        <h3><a href="{{ app.url | relative_url }}">{{ app.name }}</a></h3>
+        <p class="app-tagline">{{ app.tagline }}</p>
+        <p>{{ app.description }}</p>
+        <div class="chips">
+          <span class="chip">Version {{ version }}</span>
+          <span class="chip">{{ app.platform }}</span>
+        </div>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="apps-about" aria-labelledby="about-title">
+  <h2 id="about-title">Ein Projekt von aheil.de</h2>
+  <p>Weitere Projekte, Lehrmaterial und den Blog gibt es auf <a href="https://aheil.de/">aheil.de</a>.</p>
+</section>

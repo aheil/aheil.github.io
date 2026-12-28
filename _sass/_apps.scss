@@ -1,0 +1,131 @@
+// Overview of the apps (apps.html), served at https://apps.aheil.de
+.apps-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  min-height: $header-height;
+
+  nav {
+    display: flex;
+    margin-right: -10px;
+  }
+
+  .nav-link {
+    padding: 0 10px;
+    font-size: 15px;
+    line-height: 44px;
+  }
+}
+
+.apps-brand,
+.apps-brand:hover {
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+
+  span {
+    margin-left: 10px;
+    padding-left: 10px;
+    border-left: 1.5px solid var(--line);
+    font-weight: 600;
+  }
+}
+
+.apps-pattern {
+  aspect-ratio: 4;
+  margin-top: 36px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background-color: var(--tile);
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: var(--accent);
+  }
+
+  @media (max-width: 767.98px) {
+    aspect-ratio: 2.2;
+  }
+}
+
+.apps-section {
+  margin-top: 64px;
+}
+
+.app-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.app-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background-color: var(--tile);
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 21px;
+  }
+
+  // The whole card is the link
+  h3 a {
+    color: var(--ink);
+    text-decoration: none;
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      content: "";
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        outline: 3px solid var(--link);
+        outline-offset: 3px;
+      }
+    }
+  }
+
+  p {
+    margin: 0 0 8px;
+    color: var(--dim);
+    font-size: 16px;
+  }
+
+  .app-tagline {
+    color: var(--ink);
+    font-weight: 600;
+  }
+}
+
+.apps-about {
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}

@@ -1,0 +1,26 @@
+# Apps on https://apps.aheil.de (apps.html). The version of fam-board comes from famboard/latest.
+- id: fam-board
+  name: fam-board
+  icon: /assets/img/apps/fam-board.svg
+  url: /projects/fam-board
+  tagline: Der Familienalltag auf einem Display.
+  description: Touch-Dashboard für den Raspberry Pi mit Familienkalender, Stundenplänen, Aufgabenlisten, Belohnungen und Essensplan.
+  platform: Raspberry Pi
+
+- id: gitleech
+  name: GitLeech
+  icon: /assets/img/apps/gitleech.png
+  url: /projects/gitleech
+  tagline: Ganze GitLab-Gruppen in einem Archiv.
+  description: Sichert einzelne GitLab-Projekte oder ganze Kursgruppen samt Untergruppen in einem geprüften Archiv.
+  platform: macOS, Linux
+  version: 0.1.1
+
+- id: eip-plantuml
+  name: EIP PlantUML Snippets
+  icon: /assets/img/apps/eip-plantuml.png
+  url: https://marketplace.visualstudio.com/items?itemName=aheil.eip-plantuml-snippets
+  tagline: Integration Patterns zeichnen, direkt im Editor.
+  description: Erweiterung für Visual Studio Code mit Snippets und MCP-Server, um Enterprise Integration Patterns mit PlantUML zu zeichnen.
+  platform: VS Code
+  version: 1.2.0
