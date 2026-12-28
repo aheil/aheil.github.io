@@ -1,4 +1,4 @@
-$header-height: 52px;
+$header-height: 64px;
 
 html {
   scroll-padding-top: $header-height + 20px;
@@ -10,20 +10,20 @@ body {
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", system-ui, sans-serif;
   font-size: 17px;
-  line-height: 1.47;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
 .container {
-  max-width: 1072px;
+  max-width: 1136px;
   padding-left: 24px;
   padding-right: 24px;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.12;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
   overflow-wrap: break-word;
 }
 
@@ -34,10 +34,13 @@ h1 strong, h1 b, h2 strong, h2 b {
 
 a {
   color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 
   &:hover {
     color: var(--link);
-    text-decoration: underline;
+    text-decoration-thickness: 2px;
   }
 }
 
@@ -53,24 +56,25 @@ a {
 // Page building blocks
 
 .page-content {
-  padding-top: clamp(32px, 5vw, 64px);
-  padding-bottom: clamp(56px, 7vw, 96px);
+  padding-top: clamp(28px, 4.5vw, 56px);
+  padding-bottom: clamp(48px, 6vw, 80px);
 }
 
 .page-title,
 .page-content > h1 {
-  font-size: clamp(44px, 6vw, 72px);
-  letter-spacing: -0.035em;
-  line-height: 1.05;
+  font-size: clamp(36px, 4.6vw, 54px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
 }
 
 .band .page-title {
-  margin-bottom: 40px;
+  margin-bottom: 32px;
 }
 
 .section-title {
   margin: 0;
-  font-size: clamp(30px, 4vw, 44px);
+  font-size: 32px;
 }
 
 .section-head {
@@ -79,25 +83,24 @@ a {
   align-items: baseline;
   justify-content: space-between;
   gap: 8px 24px;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .lead-text {
   color: var(--dim);
-  font-size: 21px;
-  line-height: 1.4;
+  font-size: 19px;
+  line-height: 1.55;
 }
 
 .band {
-  padding: clamp(40px, 6vw, 80px) 0;
-  background-color: var(--band);
+  padding: clamp(28px, 4.5vw, 56px) 0;
 }
 
 // Grid of rounded tiles (start page, projects)
 .tiles {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 20px;
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -107,43 +110,63 @@ a {
   display: flex;
   flex-direction: column;
   height: 100%;
-  overflow: hidden;
-  border-radius: 28px;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
   background-color: var(--tile);
   color: var(--ink);
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  text-decoration: none;
+  transition: border-color 0.2s;
 
   &:hover {
+    border-color: var(--accent);
     color: var(--ink);
-    text-decoration: none;
-    transform: scale(1.012);
+
+    h2, h3 {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
+  // Pictures sit inside the tile
+  img {
+    border-radius: 8px;
   }
 }
 
 .tile-text {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 28px 30px 30px;
+  flex: 1;
+  gap: 6px;
+  padding: 4px;
 
   h2, h3, p {
     margin: 0;
   }
 
   h2, h3 {
-    font-size: 23px;
+    font-size: 19px;
   }
 
   p, small {
     color: var(--dim);
   }
 
+  p {
+    font-size: 16px;
+  }
+
   small {
-    font-size: 14px;
+    font-family: $mono;
+    font-size: 13px;
+  }
+
+  .chips {
+    margin-top: auto;
+    padding-top: 8px;
   }
 }
 
@@ -162,26 +185,33 @@ a {
 }
 
 .chip {
-  padding: 7px 12px;
-  border: 1px solid var(--line);
+  padding: 6px 10px;
   border-radius: 99px;
+  background-color: var(--fill);
   color: var(--dim);
+  font-family: $mono;
   font-size: 13px;
   line-height: 1;
+  text-decoration: none;
 }
 
-// Bootstrap buttons as pills
 .btn {
-  padding: 9px 20px;
-  border-radius: 999px;
-  font-size: 17px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 650;
+  text-decoration: none;
+
+  &:hover {
+    filter: brightness(1.08);
+  }
 }
 
 .btn-primary,
 .btn-primary:hover {
   border-color: var(--accent);
   background-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .btn-outline-primary {
@@ -191,12 +221,55 @@ a {
   &:hover {
     border-color: var(--accent);
     background-color: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
   }
 }
 
 @media (max-width: 767.98px) {
   .tile-half {
     grid-column: span 6;
+  }
+}
+
+// Group of choices with the active one filled (years in the blog, display mode in the footer)
+.segments {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: 2px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background-color: var(--tile);
+  scrollbar-width: none;
+
+  a,
+  button {
+    flex: none;
+    height: 40px;
+    padding: 0 13px;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: var(--dim);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 40px;
+    text-align: center;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--ink);
+    }
+
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+
+    &[aria-current="true"],
+    &[aria-pressed="true"] {
+      background-color: var(--ink);
+      color: var(--tile);
+    }
   }
 }

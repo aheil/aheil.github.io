@@ -13,32 +13,15 @@
   object-position: center;
 }
 
-// Black frame around the screenshot of a display
-.device,
-.project-featured .project-image img {
-  border-style: solid;
-  border-color: #111113;
-}
-
 .project-featured {
   .tile-text h2 {
-    font-size: 40px;
-  }
-
-  .project-image {
-    padding: 30px;
-
-    img {
-      height: auto;
-      aspect-ratio: auto;
-      border-width: 8px;
-      border-radius: 14px;
-    }
+    font-size: 32px;
   }
 
   @media (min-width: 768px) {
     flex-direction: row-reverse;
     align-items: center;
+    gap: 32px;
 
     .project-image {
       flex: 3 1 0;
@@ -46,55 +29,89 @@
 
     .tile-text {
       flex: 2 1 0;
+      padding-left: 16px;
     }
+  }
+
+  .project-image img {
+    aspect-ratio: auto;
+    border: 1px solid var(--line);
+  }
+}
+
+// Projects in three columns
+.project.tile-half {
+  @media (min-width: 992px) {
+    grid-column: span 2;
+  }
+}
+
+// Featured project on the start page, text beside the picture
+.featured {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 24px 48px;
+  align-items: center;
+  padding-top: clamp(28px, 4.5vw, 56px);
+  padding-bottom: clamp(28px, 4.5vw, 56px);
+
+  h2 {
+    font-size: 32px;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
   }
 
   @media (max-width: 767.98px) {
-    .project-image {
-      padding-bottom: 0;
-    }
-  }
-}
-
-// A single tile in the last row takes the full width (the featured tile comes first)
-.tile-half:last-child:nth-child(even) {
-  grid-column: span 6;
-}
-
-// Featured project on the start page
-.featured {
-  padding-top: clamp(48px, 7vw, 96px);
-  padding-bottom: clamp(48px, 7vw, 96px);
-  text-align: center;
-
-  h2 {
-    margin-bottom: 14px;
-    font-size: clamp(36px, 5.6vw, 64px);
-    letter-spacing: -0.03em;
-  }
-
-  .lead-text {
-    max-width: 34em;
-    margin: 0 auto 14px;
-  }
-
-  .device {
-    display: block;
-    width: 100%;
-    margin-top: 44px;
-    border-width: clamp(7px, 1.4vw, 18px);
-    border-radius: clamp(14px, 2.4vw, 28px);
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 .featured-links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 8px 28px;
   margin: 0;
+  font-weight: 650;
 }
 
-[data-theme="dark"] .featured .device {
-  box-shadow: 0 0 0 1px var(--line);
+// Tabs of a project with several pages (_includes/projects/tabs.html)
+.project-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 36px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+
+  a {
+    flex: none;
+    padding: 0 10px;
+    color: var(--dim);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 44px;
+    text-decoration: none;
+
+    &:first-child {
+      padding-left: 0;
+    }
+
+    &:hover {
+      color: var(--ink);
+    }
+
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+
+    &[aria-current] {
+      color: var(--ink);
+      box-shadow: inset 0 -2.5px 0 var(--accent);
+    }
+  }
 }

@@ -13,13 +13,15 @@
   </div>
 
   <div class="collapse navbar-collapse" id="site-menu">
-    <div class="navbar-nav mx-auto">
+    <div class="navbar-nav ml-auto">
 
       {%- assign filtered_pages = site.html_pages | where: 'nav', true | sort: 'weight' -%}
 
       {% for html_page in filtered_pages %}
 
         {%- if page.url contains html_page.url -%}
+          {%- assign active_status = "active" -%}
+        {%- elsif html_page.url == '/projekte/' and page.url contains '/projects/' -%}
           {%- assign active_status = "active" -%}
         {%- else -%}
           {%- assign active_status = "" -%}

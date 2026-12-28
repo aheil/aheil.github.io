@@ -1,14 +1,29 @@
 <footer class="site-footer">
   <div class="container">
 
-    <div class="site-footer-credit">
-      <i class="fas fa-code" aria-hidden="true"></i> with <i class="fas fa-heart" aria-hidden="true"></i>
-      by <strong>{{ site.author.name }}</strong>
+    <div>
+      <div class="site-footer-brand">{{ site.title }}</div>
+      <div>
+        <i class="fas fa-code" aria-hidden="true"></i> with <i class="fas fa-heart" aria-hidden="true"></i>
+        by <strong>{{ site.author.name }}</strong>
+      </div>
+      {% include social.html %}
     </div>
 
-    {% include social.html %}
+    <div class="site-footer-links">
+      <a href="{{ '/hochschule/' | relative_url }}">Hochschule</a>
+      <a href="{{ '/leistungen/' | relative_url }}">Leistungen</a>
+      <a href="{{ '/legal/' | relative_url }}">Impressum</a>
+    </div>
 
-    <a class="site-footer-legal" href="{{ '/legal/' | relative_url }}">Impressum</a>
+    <div>
+      <div class="site-footer-label" id="theme-label">Darstellung</div>
+      <div class="segments" role="group" aria-labelledby="theme-label">
+        <button type="button" data-theme-choice="system">System</button>
+        <button type="button" data-theme-choice="light">Hell</button>
+        <button type="button" data-theme-choice="dark">Dunkel</button>
+      </div>
+    </div>
 
   </div>
 </footer>

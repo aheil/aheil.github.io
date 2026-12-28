@@ -83,19 +83,19 @@ class StudentTestimonials extends HTMLElement {
     const cards = Array.from({ length: count }, (_, i) => this.items[(this.index + i) % this.items.length]);
     this.shadowRoot.innerHTML = `
       <style>
-        :host { display: block; margin-top: 28px; }
-        .cards { display: grid; grid-template-columns: repeat(${count}, minmax(0, 1fr)); gap: 20px; min-height: 420px; }
+        :host { display: block; margin-top: 24px; }
+        .cards { display: grid; grid-template-columns: repeat(${count}, minmax(0, 1fr)); gap: 16px; min-height: 220px; }
         figure {
-          margin: 0; padding: 30px; border-radius: 28px;
+          margin: 0; padding: 20px; border: 1px solid var(--st-border, #d6d9de); border-radius: 16px;
           display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
           background: var(--st-bg, #fff);
           color: var(--st-text, #1d1d1f);
         }
         blockquote {
-          margin: 0; font-size: 21px; font-weight: 500; line-height: 1.35;
-          letter-spacing: -0.012em; overflow-wrap: break-word; hyphens: auto;
+          margin: 0; font-size: 17px; line-height: 1.5;
+          overflow-wrap: break-word; hyphens: auto;
         }
-        figcaption { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--st-muted, #6b6b70); }
+        figcaption { display: flex; align-items: center; gap: 12px; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--st-muted, #6b6b70); }
         .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
         .dots { display: flex; justify-content: center; margin-top: 16px; }
         .dot { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }

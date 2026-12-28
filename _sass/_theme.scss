@@ -9,32 +9,36 @@
 }
 
 // Colors of the whole site. Use these variables instead of fixed values.
+// One tinted ground, with header, tiles and footer as lighter surfaces with a hairline.
 :root {
   color-scheme: light;
-  --bg: #fff;                          // page
-  --band: #f5f5f7;                     // full-width bands and footer
-  --tile: #fff;                        // tiles on a band
-  --fill: #f3f3f5;                     // code blocks, tl;dr box, controls
-  --ink: #1d1d1f;                      // text
-  --dim: #6b6b70;                      // secondary text
-  --line: #d9d9de;                     // hairlines
-  --link: #0066cc;                     // links
-  --accent: #0071e3;                   // filled buttons
-  --glass: rgba(255, 255, 255, 0.8);   // sticky bars
+  --bg: #f4f5f7;                       // page
+  --tile: #fff;                        // header, tiles, footer, controls
+  --fill: #e9ebee;                     // code, chips
+  --ink: #15171a;                      // text
+  --dim: #575c64;                      // secondary text
+  --line: #d6d9de;                     // hairlines
+  --link: #0058b0;                     // links
+  --accent: #0066cc;                   // filled buttons, active menu item
+  --on-accent: #fff;                   // text on filled buttons
+  --shadow: 0 12px 40px rgba(20, 25, 35, 0.12);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #000;
-  --band: #000;
-  --tile: #1c1c1e;
-  --fill: #1c1c1e;
-  --ink: #f5f5f7;
-  --dim: #a1a1a6;
-  --line: #38383b;
-  --link: #4aa8ff;
-  --glass: rgba(22, 22, 23, 0.8);
+  --bg: #0e0f11;
+  --tile: #17181b;
+  --fill: #212327;
+  --ink: #e7e9ec;
+  --dim: #9ba1aa;
+  --line: #2c2f34;
+  --link: #7cbcff;
+  --accent: #5caeff;
+  --on-accent: #06203c;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
 }
+
+$mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
 .text-themed {
   color: var(--ink);

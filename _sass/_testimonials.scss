@@ -1,14 +1,16 @@
 // Theme variables consumed by the <student-testimonials> shadow DOM (assets/js/testimonials.js).
 student-testimonials {
   --st-bg: #fff;
-  --st-text: #1d1d1f;
-  --st-muted: #6b6b70;
-  --st-accent: #6b6b70;
+  --st-text: #15171a;
+  --st-muted: #575c64;
+  --st-border: #d6d9de;
+  --st-accent: #575c64;
 }
 
 [data-theme="dark"] student-testimonials {
-  --st-bg: #1c1c1e;
-  --st-text: #f5f5f7;
-  --st-muted: #a1a1a6;
-  --st-accent: #a1a1a6;
+  --st-bg: #17181b;
+  --st-text: #e7e9ec;
+  --st-muted: #9ba1aa;
+  --st-border: #2c2f34;
+  --st-accent: #9ba1aa;
 }

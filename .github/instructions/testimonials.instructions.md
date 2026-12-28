@@ -37,7 +37,7 @@ Replaces the former newsletter block on the index page. Read this instead of re-
 ## Theming
 
 - Site theme = `data-theme="light|dark"` on `<html>` (see `assets/js/theme.js`).
-- Shadow DOM reads inherited custom properties: `--st-bg`, `--st-text`, `--st-muted`, `--st-accent`.
+- Shadow DOM reads inherited custom properties: `--st-bg`, `--st-text`, `--st-muted`, `--st-border`, `--st-accent`.
 - Values are set in `_sass/_testimonials.scss`; change colors there, not in the component. Component CSS has light fallbacks.
 - The values repeat the site colors from `_sass/_theme.scss`. Change both together.
 

@@ -1,40 +1,52 @@
+// Theme of the page: "system" follows the device, "light" and "dark" are stored in the browser.
+// Loaded in the head, so that data-theme is set before the page is drawn.
 const STORAGE_KEY = "theme";
 const THEME_ATTR  = "data-theme";
-const QUERY_KEY   = "(prefers-color-scheme: dark)";
+const systemDark  = window.matchMedia("(prefers-color-scheme: dark)");
 
 const themes = {
   LIGHT: "light",
   DARK: "dark",
 };
 
-initTheme();
+applyChoice();
+systemDark.addEventListener("change", applyChoice);
 
-function initTheme() {
-  const savedTheme = localStorage.getItem(STORAGE_KEY);
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("[data-theme-choice]").forEach((button) =>
+    button.addEventListener("click", () => choose(button.dataset.themeChoice))
+  );
+  markChoice();
+});
 
-  if (savedTheme) {
-    // Storage theme
-    setTheme(savedTheme);
-  } else if (window.matchMedia && window.matchMedia(QUERY_KEY).matches) {
-    // system theme
-    setTheme(themes.DARK);
+function getChoice() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  return Object.values(themes).includes(saved) ? saved : "system";
+}
+
+function choose(choice) {
+  if (choice === "system") {
+    localStorage.removeItem(STORAGE_KEY);
   } else {
-    // Default theme
-    setTheme(themes.LIGHT);
+    localStorage.setItem(STORAGE_KEY, choice);
   }
+  applyChoice();
+}
 
-  // Watch for system theme changes
-  window.matchMedia(QUERY_KEY).addEventListener("change", (e) => {
-    const newTheme = e.matches ? themes.DARK : themes.LIGHT;
-    setTheme(newTheme);
-  });
+function applyChoice() {
+  const choice = getChoice();
+  setTheme(choice === "system" ? (systemDark.matches ? themes.DARK : themes.LIGHT) : choice);
+  markChoice();
+}
+
+function markChoice() {
+  document.querySelectorAll("[data-theme-choice]").forEach((button) =>
+    button.setAttribute("aria-pressed", button.dataset.themeChoice === getChoice())
+  );
 }
 
 function toggleTheme() {
-  const theme = getTheme();
-  const newTheme = theme === themes.DARK ? themes.LIGHT : themes.DARK;
-  setTheme(newTheme);
-  localStorage.setItem(STORAGE_KEY, newTheme);
+  choose(getTheme() === themes.DARK ? themes.LIGHT : themes.DARK);
 }
 
 function getTheme() {

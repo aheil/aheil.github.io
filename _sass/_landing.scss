@@ -1,16 +1,17 @@
 .landing {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 40px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+  gap: 32px 64px;
   align-items: center;
-  padding-top: clamp(28px, 5vw, 64px);
-  padding-bottom: clamp(48px, 7vw, 88px);
+  padding-top: clamp(28px, 4.5vw, 56px);
+  padding-bottom: clamp(20px, 3vw, 36px);
 
   h1 {
     margin: 0;
-    font-size: clamp(44px, 6.6vw, 80px);
-    letter-spacing: -0.035em;
-    line-height: 1.02;
+    font-size: clamp(38px, 5.2vw, 60px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
 
     span {
       display: block;
@@ -20,7 +21,7 @@
 
   .lead-text {
     max-width: 30em;
-    margin: 24px 0 30px;
+    margin: 20px 0 24px;
   }
 
   @media (max-width: 767.98px) {
@@ -39,7 +40,8 @@
   display: block;
   width: 100%;
   aspect-ratio: 1;
-  border-radius: 36px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
   object-fit: cover;
 }
 

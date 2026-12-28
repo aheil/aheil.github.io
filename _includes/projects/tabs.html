@@ -1,0 +1,18 @@
+{%- comment -%}
+  Tabs for a project with several pages. They come from "tabs" in the front matter of the project
+  and appear on every page below the URL of the project.
+{%- endcomment -%}
+{%- for project in site.projects -%}
+{%- if project.tabs and page.url contains project.url -%}
+{%- comment -%} The last matching tab is the active one, because the first URL is part of all others {%- endcomment -%}
+{%- for tab in project.tabs -%}
+  {%- assign match = tab.match | default: tab.url -%}
+  {%- if page.url contains match %}{% assign active_tab = tab.title %}{% endif -%}
+{%- endfor -%}
+<nav class="project-tabs" aria-label="{{ project.name }}">
+  {%- for tab in project.tabs %}
+  <a href="{{ tab.url | relative_url }}"{% if tab.title == active_tab %} aria-current="page"{% endif %}>{{ tab.title }}</a>
+  {%- endfor %}
+</nav>
+{%- endif -%}
+{%- endfor -%}
