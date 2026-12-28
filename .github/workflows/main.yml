@@ -4,6 +4,11 @@ on:
   push:
     branches: ["master"]
   workflow_dispatch:
+    inputs:
+      toot_post:
+        description: "Toot this post, e.g. _posts/2026-12-28-filedater.md (empty: only new posts)"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -54,3 +59,35 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Toots new blog posts on Mastodon (chaos.social). Needs the secret MASTODON_TOKEN with the scope write:statuses.
+  toot:
+    runs-on: ubuntu-24.04
+    needs: deploy
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find new posts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TOOT_POST: ${{ inputs.toot_post }}
+        run: |
+          if [ -n "$TOOT_POST" ]; then
+            printf '%s\n' "$TOOT_POST" > "$RUNNER_TEMP/posts"
+          else
+            .github/scripts/new-posts.sh > "$RUNNER_TEMP/posts"
+          fi
+          cat "$RUNNER_TEMP/posts"
+
+      - name: Toot
+        env:
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+        run: |
+          mapfile -t posts < "$RUNNER_TEMP/posts"
+          ruby .github/scripts/toot.rb "${posts[@]}"
