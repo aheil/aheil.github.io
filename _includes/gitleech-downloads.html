@@ -1,0 +1,16 @@
+{%- comment -%} Data: _data/gitleech.json, written by scripts/publish_site.sh of the GitLeech repo {%- endcomment -%}
+<div class="downloads" id="download">
+{%- for package in site.data.gitleech.packages -%}
+  {%- case package.system -%}
+    {%- when "macos" -%}{%- assign name = "macOS" -%}{%- assign needs = "Apple Silicon und Intel" -%}
+    {%- when "windows" -%}{%- assign name = "Windows" -%}{%- assign needs = "64-Bit" -%}
+    {%- when "linux" -%}{%- assign name = "Linux" -%}{%- assign needs = "64-Bit x86, ab Ubuntu 22.04" -%}
+  {%- endcase -%}
+  <a class="download" href="/gitleech/{{ package.file }}" download>
+    <strong>{{ name }}</strong>
+    <span>{{ needs }}</span>
+    <span class="btn btn-primary">Download <small>({{ package.size_mb }} MB)</small></span>
+  </a>
+{%- endfor -%}
+</div>
+<p class="downloads-note">Version {{ site.data.gitleech.version }} · <a href="/gitleech/SHA256SUMS">SHA-256-Prüfsummen</a> · <a href="/gitleech/LICENSE.txt">MIT-Lizenz</a></p>

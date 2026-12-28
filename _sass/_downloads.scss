@@ -1,0 +1,47 @@
+/* Download tiles on a project page (_includes/gitleech-downloads.html) */
+.downloads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin: 1.5rem 0 0.75rem;
+  scroll-margin-top: 5rem;
+}
+
+.markdown-body a.download {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--tile);
+  color: var(--ink);
+  text-decoration: none;
+
+  strong {
+    font-size: 1.15rem;
+  }
+
+  span:not(.btn) {
+    color: var(--dim);
+    font-size: 0.9rem;
+  }
+
+  .btn {
+    margin-top: auto;
+  }
+
+  &:hover {
+    border-color: var(--accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.downloads-note {
+  color: var(--dim);
+  font-size: 0.9rem;
+}
