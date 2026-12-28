@@ -199,3 +199,52 @@
     margin-bottom: 0;
   }
 }
+
+// Copy button on code blocks (assets/js/copy-code.js)
+.code-box {
+  position: relative;
+  margin-bottom: 28px;
+
+  pre {
+    margin-bottom: 0;
+    padding-right: 60px;
+  }
+}
+
+.copy-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--tile);
+  color: var(--dim);
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  &[data-state="done"] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  // With a mouse only on hover or keyboard focus, always visible on touch screens
+  @media (hover: hover) {
+    opacity: 0;
+    transition: opacity 0.15s;
+
+    .code-box:hover &,
+    &:focus-visible,
+    &:not([data-state="copy"]) {
+      opacity: 1;
+    }
+  }
+}
