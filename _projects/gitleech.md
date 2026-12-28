@@ -25,7 +25,7 @@ Nicht enthalten sind unter anderem Job-Logs, Artefakte, Registries und CI/CD-Var
 ## Voraussetzungen
 
 - [Git](https://git-scm.com/downloads) ab Version 2.31
-- ein GitLab-Zugriffstoken mit dem Scope `api`
+- ein GitLab-Zugriffstoken mit dem Scope `api`, weitere Scopes sind nicht nötig
 - die Rolle Maintainer oder Owner in jedem Projekt
 
 Für den Export erzeugt der GitLab-Server pro Projekt eine Datei. Dabei kann GitLab E-Mails verschicken und einen vorhandenen Export ersetzen.
