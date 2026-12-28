@@ -7,3 +7,7 @@ layout: default
 <div class="markdown-body">
   {{ content }}
 </div>
+
+{%- if page.url contains '/projects/fam-board' %}
+<script src="{{ '/assets/js/copy-code.js' | relative_url }}"></script>
+{%- endif %}
