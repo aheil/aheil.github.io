@@ -28,8 +28,8 @@
 - id: filedater
   name: FileDater
   icon: /assets/img/apps/filedater.svg
-  url: /blog/filedater
+  url: /projects/filedater
   tagline: Datum und Status mit einem Rechtsklick.
   description: Setzt das heutige Datum und PUB oder DRF vor den Dateinamen, direkt aus dem Kontextmenü von Explorer und Finder.
   platform: Windows, macOS
-  version: 0.1.0
+  version: 0.2.0

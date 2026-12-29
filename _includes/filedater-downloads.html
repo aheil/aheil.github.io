@@ -1,0 +1,16 @@
+{%- comment -%} Data: _data/filedater.json. The files are assets of the GitHub release. {%- endcomment -%}
+{%- capture release -%}https://github.com/aheil/filedater/releases/download/v{{ site.data.filedater.version }}{%- endcapture -%}
+<div class="downloads" id="download">
+{%- for package in site.data.filedater.packages -%}
+  {%- case package.system -%}
+    {%- when "macos" -%}{%- assign name = "macOS" -%}{%- assign needs = "Getestet mit macOS 26" -%}
+    {%- when "windows" -%}{%- assign name = "Windows" -%}{%- assign needs = "Windows 11" -%}
+  {%- endcase -%}
+  <a class="download" href="{{ release }}/{{ package.file }}">
+    <strong>{{ name }}</strong>
+    <span>{{ needs }}</span>
+    <span class="btn btn-primary">Download <small>({{ package.size_kb }} KB)</small></span>
+  </a>
+{%- endfor -%}
+</div>
+<p class="downloads-note">Version {{ site.data.filedater.version }} · <a href="{{ release }}/SHA256SUMS">SHA-256-Prüfsummen</a> · <a href="https://github.com/aheil/filedater/blob/main/LICENSE">MIT-Lizenz</a></p>

@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "packages": [
+    {
+      "system": "macos",
+      "file": "FileDater-0.2.0-macos.zip",
+      "size_kb": 8,
+      "sha256": "2f38bcab457af9d96667f20d0ff5fb6766040ff9321598b611bc674a400dbe96"
+    },
+    {
+      "system": "windows",
+      "file": "FileDater-0.2.0-windows.zip",
+      "size_kb": 5,
+      "sha256": "e74d99cf71b3a3caeeaa7e1123e4dbea7e66fa83d639e700ddb7efbffad2b064"
+    }
+  ]
+}
