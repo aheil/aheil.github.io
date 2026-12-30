@@ -81,3 +81,5 @@ exclude:
   - TODO.md
   - vendor
   - dev-docker
+  - minsweeper/package.json
+  - minsweeper/test

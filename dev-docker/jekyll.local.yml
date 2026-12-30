@@ -18,5 +18,7 @@ exclude:
   - TODO.md
   - vendor
   - dev-docker
+  - minsweeper/package.json
+  - minsweeper/test
   # Local only: stale, gitignored build output that would shadow the freshly compiled CSS
   - aheil.css
