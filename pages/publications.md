@@ -8,6 +8,11 @@ weight: 3
 
 # Publikationen und Veröffentlichungen
 
+## Preprints/Technical Reports
+
+- Heil, A. (2026). Delegated Maintenance and Secured Deployment of a Server in a University Network. https://doi.org/10.5281/zenodo.25768718
+
+
 ## Peer Reviewed
 
 - Steuer, S., Schweizer, S. T., Heil, A., Medical Apps in der Medizinprodukte-Anzeige-Datenbank des DIMDI, 65th Annual Meeting of the German Association for Medical Informatics, Biometry and Epidemiology (GMDS), Meeting of the Central European Network (CEN: German Region, Austro-Swiss Region and Polish Region) of the International Biometric Society (IBS), 06.09. - 09.09.2020, Berlin (online conference), doi:10.3205/20gmds201, urn:nbn:&#8203;de:0183-20gmds1913 
