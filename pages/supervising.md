@@ -13,15 +13,20 @@ Um sich bereits im Vorfeld über den Ablauf der Betreuung von Abschlussarbeiten 
 
 Die Aufgabenstellung sollte üblicherweise im Umfeld einer Unternehmung entstehen. Sollten Sie Interesse haben, die Arbeit von mir betreuen zu lassen, senden Sie mir gerne eine formlose E-Mail mit Ihrer Idee und dem betrieblichen Kontext, in dem die Arbeit entstehen soll. Nach positivem Feedback empfiehlt sich ein erster informeller Abstimmungstermin, den Sie mit mir vereinbaren. In dem ersten Termin wird die Aufgabenstellung gemeinsam besprochen. Hier können auch offene Punkte zum Ablauf besprochen werden,
 
-Neben betrieblichen Themen gibt es auch Aufgabenstellungen, die sich aus meinen Forschungsinteressen ergeben. Angebotene Arbeiten finden Sie auf meiner [Seite mit offenen Abschlussarbeiten](../ausschreibungen/).
+Neben betrieblichen Themen gibt es eventuell auch Aufgabenstellungen, die sich aus meinen Forschungsinteressen ergeben. Angebotene Arbeiten finden Sie auf meiner [Seite mit offenen Abschlussarbeiten](../ausschreibungen/).
 
 ## LAKS - Lern- und Arbeitskreis Studierende
 
 Alle Student:innen, welche von mir betreut werden, können sich in regelmäßigen Treffen untereinander als auch mit mir im Rahmen des Lern- und Arbeitskreis Studierende (LAKS) in Bezug auf formale und Inhaltliche Themen in hinsichtlich der Abschlussarbeiten austauschen. 
 
-Hierzu gibt es eine wöchentliche offene Sprechstunde für alle Student:innen, die bei mir Ihre Arbeit absolvieren. Für den Austausch steht ein Microsoft Teams Raum bereit:
+Hierzu gibt es eine wöchentliche offene Sprechstunde für alle Student:innen, die bei mir Ihre Arbeit absolvieren. Für den Austausch steht ein Microsoft Teams Kanal bereit:
 
-{% include elements/button.html link="https://teams.microsoft.com/l/team/19%3AauO4LRDKT8KG4tTbE73kW_gAGS6iA0FAX6g4q6LvQwY1%40thread.tacv2/conversations?groupId=42e1ca41-1b5e-4934-93aa-8e3e51e08a31&tenantId=fe73884d-8d6f-4d22-94ac-b1d52fd5495f" text="ILIAS Raum"  size="sm" %}
+{% include elements/button.html link="https://teams.microsoft.com/l/team/19%3AauO4LRDKT8KG4tTbE73kW_gAGS6iA0FAX6g4q6LvQwY1%40thread.tacv2/conversations?groupId=42e1ca41-1b5e-4934-93aa-8e3e51e08a31&tenantId=fe73884d-8d6f-4d22-94ac-b1d52fd5495f" text="LAKS Team"  size="sm" %}
+
+## Was ich erwarte
+
+In meinen Abschlussarbeiten entwickeln Sie durchgängig agentisch: KI-Agenten übernehmen die Umsetzung, Sie spezifizieren, steuern, prüfen und verantworten das Ergebnis. Dadurch entstehen lauffähige Prototypen in Tagen statt Monaten. Die gewonnene Zeit investieren Sie in den Schwerpunkt der Arbeit, den Faktor Mensch. Sie führen Befragungen und Interviews mit echten Nutzerinnen und Nutzern durch, werten sie methodisch sauber aus und lassen die Erkenntnisse direkt in die nächste Version einfließen. Statt eines einzigen Prototyps mit einer Evaluation am Ende erwarte ich in 16 Wochen mindestens drei, idealerweise vier bis fünf vollständige Iterationen aus Entwickeln, Erheben, Auswerten und Verbessern. Bewertet wird nicht die Menge an Code, sondern wie nachvollziehbar Sie von den Erkenntnissen zu Ihren Entscheidungen kommen.
+ 
 
 ## Vision und Visionsdokument
 
@@ -34,7 +39,7 @@ Das Visionsdokument sollte folgende Punkte enthalten:
 - Einführung / Ausgangssituation: Einführung in das Thema, das dem Vorhaben zugrunde liegt, als auch die Einführung der Problemstellung.
 - Problem: Beschreibung der Problemstellung, welche durch Ihr Vorhaben adressiert wird und für die eine Lösung gefunden werden soll.
 - Vorgehen: Übersicht über das angestrebte Vorhaben (idealerweise mit einer oder mehreren Illustrationen).
-Firmenkontext: technischen und organisatorischen Rahmenbedingungen
+Firmenkontext: technischen und organisatorischen Rahmenbedingungen, insbesondere hinsichtlich der agentischen Entwicklung und eventuellen Einschränkungen diesbezüglich.
 
 Zusätzlich enthält das Dokument die Beschreibung von drei Scopes, also dem angestrebtem Umfang Ihrer Arbeit: 
 
@@ -46,7 +51,7 @@ Scope 3: Enthält alles zusätzliche zu Scope 2, um eine sehr gute Arbeit zu erz
 
 ## Projektplan 
 
-Im Studium sollten Sie Sinn und Nutzen eines Projektplans und der fortlaufenden Planung kennen gelernt haben. Für Ihr erstes großes eigenständiges Projekt (Thesis) fertigen Sie daher einen solchen an und stellen diesen im Kick-Off vor. Der Projektplan ist ein Arbeitsdokument, das Sie ständig überarbeiten. 
+Im Studium sollten Sie Sinn und Nutzen eines Projektplans und der fortlaufenden Planung kennen gelernt haben. Für Ihr erstes großes eigenständiges Projekt (Thesis) fertigen Sie daher einen solchen an. Im Optimalfall lieg der Projektplan zum Kick-Off bereits vor. Der Projektplan ist ein Arbeitsdokument, das Sie ständig überarbeiten. 
 
 Grundsätzlich können Sie das Tool Ihrer Wahl zu Planung einsetzen. Haben Sie kein Planungs-Tool zur Hand, empfehle ich den Einsatz des freien Tools [GanttProject](https://www.ganttproject.biz), das auch in meinen Vorlesungen eingesetzt wird.
 
@@ -62,9 +67,9 @@ Sobald Ihr Visionsdokument in einem akzeptierter Form vorliegt, findet eine Kick
 
 Der Kick-Off wird in den Räumlichkeiten der Hochschule durchgeführt. Sollte aus geographischen Gründen (Entfernung) eine persönliche Teilnahme der betrieblichen Seite nicht möglich sein, kommen Sie frühzeitig auf mich zu, um eine digitale Alternative zu vereinbaren.
 
-Das gemeinsame Kick-Off ausschließlich online statt. Ich richte mich hier gerne nach den Möglichkeiten des betreuenden Unternehmens. Falls nötig kann ich für Sie für den Termin ein WebEx Meeting bereitstellen. 
+Das gemeinsame Kick-Off ausschließlich online statt. Ich richte mich hier gerne nach den Möglichkeiten des betreuenden Unternehmens. Falls nötig kann ich für Sie für den Termin ein Teams Meeting bereitstellen. 
 
-Im Kick-Off sollten Sie in einer kurzen Präsentation Ihr Thema vorstellen und ggf. noch offene Fragen mit Ihren Betreuern erörtern. Dazu gehören die Themen Benotung, Vertraulichkeit und Laufzeit. In aller Regel sollte zu diesem Zeitpunkt inhaltlich bereits alles geklärt sei. Spätestens zu diesem Zeitpunkt sollte Ihr Projektplan in der ersten Version fertig sein. Diesen stellen Sie im gemeinsamen Kick-Off kurz vor. Zum Abschluss klären wir in der Regel den Starttermin Ihrer Arbeit und leiten die Anmeldung in die Wege.
+DerTermin dient dazu Fragen mit Ihren Betreuern zu erörtern. Dazu gehören die Themen Benotung, Vertraulichkeit und Laufzeit. In aller Regel sollte zu diesem Zeitpunkt inhaltlich bereits alles geklärt sei. Spätestens zu diesem Zeitpunkt sollte Ihr Projektplan in der ersten Version fertig sein. Diesen besprechen wir im gemeinsamen Kick-Off kurz. Zum Abschluss klären wir in der Regel den Starttermin Ihrer Arbeit und leiten die Anmeldung in die Wege.
 
 ## Anmeldung der Arbeit
 
@@ -88,15 +93,13 @@ Oftmals ist eine Kombination aus Präsentation der Dokumentation (Abschlussarbei
 
 Für die Organisation dieser Veranstaltung sind Sie verantwortlich. Teilnehmen sollten ihr/e betrieblicher Betreuer/in, weitere Stakeholder (z.B. Abteilungsleiter/in) und weitere interessierte Kollegen und Kolleginnen im Unternehmen. Oftmals interessieren sich auch Studierenden, die ihren Abschluss in den vorausgehenden Jahren gemacht haben und nun im Unternehmen arbeiten für Ihre Präsentation.
 
-Wichtiger Hinweis: Analog zum Kick-Off führen wir den Termin wenn möglich online durch. Gerne besuche ich Sie auch im Betrieb für die Abschlusspräsentation, wenn mit dies möglich ist.
+Erörtern Sie mit Ihrer/em betrieblichen Betreuer:in ob und wie Sie dies durchführen können. Eine betriebsinterne Präsentation ist eine gute Vorbereitung für das eigentliche Kolloquium. 
 
 ## Thesis / Ausarbeitung
 
 Für die Anfertigung der Ausarbeitung orientieren Sie sich bitte am Kurs Arbeitstechniken.
 
-Das Prüfungsexemplar Ihrer Ausarbeitung wird zusammen mit einer eidesstattlichen Erklärung (s. jeweilige SPO) wird beim zentralen Prüfungsamt abgegeben. Ebenso erhalten die Betreuer eine Ausfertigung Ihrer Arbeit. Alle digitalen Ergebnisse Ihrer Arbeit sollten auf einer DVD zu finden sein, die der Arbeit beigelegt wird. Dies schließt auch eine PDF Version Ihrer Ausarbeitung ein.
-
-Sollte für Ihre Ausarbeitung eine Vertraulichkeitserklärung erforderlich sein, achten Sie bitte auf den Sperrvermerk, der in Ihrer Arbeit enthalten sein sollte. Nur so wird sichergestellt, dass das Exemplar an der Hochschule entsprechend verwahrt wird. Für die Geheimhaltungsvereinbarung nutzen Sie falls möglich, die von der Hochschule bereitgestellten Vorlagen. Bitte achten Sie darauf, mir dies bereits früh im Prozess mit ihrem betrieblichen Betreuer zu klären und mit diese vorzulegen, falls hier noch rechtliche Fragestellungen auftreten.
+Das Prüfungsexemplar Ihrer Ausarbeitung wird zusammen mit einer eidesstattlichen Erklärung (s. jeweilige SPO) wird schriftlich beim zentralen Prüfungsamt abgegeben. 
 
 ## Geheimhaltungsvereinbarung
 Sollte Ihr betreuendes Unternehmen den Wunsch nach einer Geheimhaltungsverpflichtung äußern, studieren Sie bitte die folgenden Informationen und besprechen Sie dies mit Ihrem betrieblichen Betreuer.
@@ -128,7 +131,11 @@ DRF: Draft, Document ist ein Entwurf
 
 PUB: Public, Dokument ist "published", i.e. completed
 
-Beispiel: `2019-10-25-DRF-Thesis.pdf`
+Beispiel: `2019-10-25-DRF-Thesis_John_Wick_111111.pdf`
+
+Zum einfachen Benennen der Dateien können Sie [FileDater](https://aheil.de/projects/filedater) für macOS oder Windows 11 nutzen. FileDater ergänzt das Kontextmenü von Windows 11 und macOS um zwei Einträge, die das heutige Datum und einen Status vor den Dateinamen setzen.
+
+
 
 ## Hinweise für Vorträge 
 
