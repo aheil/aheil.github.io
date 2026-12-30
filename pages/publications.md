@@ -10,7 +10,7 @@ weight: 3
 
 ## Preprints/Technical Reports
 
-- Heil, A. (2026). Delegated Maintenance and Secured Deployment of a Server in a University Network. https://doi.org/10.5281/zenodo.25768718
+- Heil, A. (2026). Delegated Maintenance and Secured Deployment of a Server in a University Network. [https://doi.org/10.5281/zenodo.25768718](https://doi.org/10.5281/zenodo.25768718)
 
 
 ## Peer Reviewed
